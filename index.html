@@ -38,9 +38,10 @@ body{overflow-x:hidden}
   transform:translate(-50%,-50%);overflow:hidden;border-radius:3px;
   box-shadow:0 50px 120px -20px rgba(0,0,0,.85),0 0 0 1px rgba(232,178,122,.14);
   opacity:0}
-.hero.ready .stage{animation:boxIn 2.6s ease-out forwards}
-.hero.ready .mframe{animation:fadeIn 2.6s ease-out both}
-@keyframes boxIn{from{opacity:0;scale:.985}to{opacity:1;scale:1}}
+.hero.ready .stage{animation:boxIn 3.4s cubic-bezier(.22,.9,.3,1) forwards;will-change:scale,opacity}
+.mframe{opacity:0}
+.hero.ready .mframe{animation:boxIn 3.4s cubic-bezier(.22,.9,.3,1) forwards}
+@keyframes boxIn{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
 .cam{position:absolute;inset:0;transform-origin:50% 60%;}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-.6%,-.5%)}}
 .layer{position:absolute;inset:0;will-change:transform;transition:transform 1.2s var(--ease)}
@@ -471,6 +472,12 @@ footer nav{flex-direction:column;gap:8px}
 .sit:nth-child(even) figure::before{animation-delay:-3.5s}
 @keyframes pulse{0%,100%{transform:scale(.82);opacity:.45}50%{transform:scale(1.12);opacity:1}}
 .sit figure img{position:relative;will-change:transform}
+/* иконки ситуаций: выезжают сбоку, чуть пружинят и встают; при касании/наведении мягко подрагивают */
+.sit figure{opacity:0}
+.sit.in figure{animation:springIn 1.25s .2s both}
+@keyframes springIn{0%{opacity:0;transform:translateX(90px) scale(.86)}45%{opacity:1;transform:translateX(-12px) scale(1.03)}65%{transform:translateX(6px) scale(.99)}82%{transform:translateX(-3px) scale(1)}100%{opacity:1;transform:none}}
+.sit:hover figure img,.sit.touch figure img{animation:wiggle .7s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0) translateX(0)}25%{transform:rotate(1.3deg) translateX(1.5px)}75%{transform:rotate(-1.3deg) translateX(-1.5px)}}
 /* метод: движение глаз (EMDR) и расходящиеся круги (гипноз) */
 .viz{position:relative;height:44px;margin:20px 0 4px;overflow:hidden}
 .emdr::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,101,58,.5) 12%,rgba(200,101,58,.5) 88%,transparent)}
@@ -602,7 +609,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
 }
 @media (prefers-reduced-motion:reduce){
   .w,.fade,.facts,.sound,header{opacity:1!important;transform:none!important;filter:none!important}
-  .rv{opacity:1!important;transform:none!important;filter:none!important}
+  .rv,.sit figure{opacity:1!important;transform:none!important;filter:none!important}
   *,*::before,*::after{animation-delay:0s!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
 </style>
@@ -920,14 +927,13 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   const at = (ms, fn) => setTimeout(fn, reduce ? 0 : ms);
   let started = false;
   function startScene(){
-    if (started || document.visibilityState !== 'visible') return; started = true;
-    at(300,  () => document.getElementById('chand').classList.add('in'));
-    at(600,  () => document.querySelectorAll('.asm').forEach(e => e.classList.add('in')));
-    at(1200, () => document.getElementById('anna').classList.add('in'));
-    at(1600, () => document.getElementById('man').classList.add('in'));
-    at(2700, () => hero.classList.add('lit'));
+    if (started || !sceneReady || document.visibilityState !== 'visible') return; started = true;
+    at(1100, () => document.getElementById('chand').classList.add('in'));
+    at(1400, () => document.querySelectorAll('.asm').forEach(e => e.classList.add('in')));
+    at(2000, () => document.getElementById('anna').classList.add('in'));
+    at(2400, () => document.getElementById('man').classList.add('in'));
+    at(3600, () => hero.classList.add('lit'));
   }
-  if (document.readyState === 'complete') startScene(); else addEventListener('load', startScene);
   document.addEventListener('visibilitychange', startScene);
 
   // --- птицы за окном
@@ -985,8 +991,12 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   // на телефоне адресная строка при прокрутке меняет высоту окна — на это не реагируем, только на смену ширины
   let lastW = innerWidth;
   fit(); addEventListener('resize', () => { if (innerWidth < 600 && innerWidth === lastW) return; lastW = innerWidth; fit(); });
-  const ready = () => { fit(); hero.classList.add('ready'); };
-  if (document.fonts) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(ready); else ready();
+  // комната показывается только когда все её картинки и шрифты загружены — одним мягким движением
+  let sceneReady = false;
+  const ready = () => { if (sceneReady) return; sceneReady = true; fit(); hero.classList.add('ready'); startScene(); };
+  const pics = ['room-empty','anna-chair','chandelier','curtains-rug','man-chaise','woman-chaise'].map(n => {
+    const im = new Image(); im.src = 'assets/' + n + '.webp'; return im.decode ? im.decode().catch(() => {}) : new Promise(r => { im.onload = im.onerror = r; }); });
+  Promise.race([Promise.all([...pics, document.fonts ? document.fonts.ready : 0]), new Promise(r => setTimeout(r, 6000))]).then(ready);
   if (!reduce) requestAnimationFrame(tick);
 
   // --- звук: включается кнопкой или первым кликом по странице, плавно
@@ -1214,6 +1224,10 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
     root.classList.add('gx');
     setTimeout(() => { render(g); root.classList.remove('gx'); }, 230);
   }));
+
+  // касание карточки ситуации — иконка мягко подрагивает
+  $('sits').addEventListener('pointerdown', e => { const c = e.target.closest('.sit'); if (!c) return;
+    c.classList.add('touch'); clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('touch'), 1400); });
 
   // одновременно открыт один вопрос
   $('faqList').addEventListener('toggle', e => {
