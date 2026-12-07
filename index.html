@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-g="w">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Анна Сироткина — психолог, краткосрочная терапия</title>
 <meta name="description" content="Психолог Анна Сироткина. Измена, расставание, ссоры по кругу: краткосрочная работа до 20 встреч, план — с первой встречи. EMDR (ДПДГ) и гипноз.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/room-empty.webp">
+<script>try{var q=new URLSearchParams(location.search).get('v'),v=q||localStorage.getItem('g');if(v==='m')document.documentElement.dataset.g='m';if(q==='m'||q==='w')document.documentElement.classList.add('ad')}catch(e){}</script>
 <style>
 :root{
   --ink:#1a120d; --cream:#fbf1e6; --cream-2:#f3e2cf; --accent:#c8653a; --gold:#e8b27a; --paper:#fbf2e8; --tint:#f6dcc6; --card:#fff8f0; --r:999px;
@@ -22,14 +23,15 @@ body{overflow-x:hidden}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
   background:
     radial-gradient(60% 50% at 50% 55%,rgba(120,60,30,.16),transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    url(assets/noise.webp) 0 0/600px 600px,
     #0e0a08;}
 
 /* тонкие золотые линии на чёрном фоне */
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .lines path{fill:none;stroke:url(#lg);stroke-width:1.4;stroke-linecap:round;
-  stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 4.5s .6s var(--ease) forwards, lsway 14s 5s ease-in-out infinite alternate}
-.lines path:nth-child(2){animation-delay:.9s,6s}.lines path:nth-child(3){animation-delay:1.2s,7s}.lines path:nth-child(4){animation-delay:1.5s,5.5s}
+  stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 4.5s .6s var(--ease) forwards}
+.lines{animation:lsway 14s 5s ease-in-out infinite alternate}
+.lines path:nth-child(2){animation-delay:.9s}.lines path:nth-child(3){animation-delay:1.2s}.lines path:nth-child(4){animation-delay:1.5s}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes lsway{to{transform:translate(6px,-8px)}}
 
@@ -44,7 +46,7 @@ body{overflow-x:hidden}
 @keyframes boxIn{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
 .cam{position:absolute;inset:0;transform-origin:50% 60%;}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-.6%,-.5%)}}
-.layer{position:absolute;inset:0;will-change:transform;transition:transform 1.2s var(--ease)}
+.layer{position:absolute;inset:0}
 /* комната сначала приглушена («тяжело»), после включения люстры теплеет и светлеет («отпустило») */
 .room{background:url(assets/room-empty.webp) center/100% 100% no-repeat;filter:brightness(.42) saturate(.55);transition:filter 2.4s var(--ease)}
 .hero.lit .room{filter:none}
@@ -136,7 +138,7 @@ canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   radial-gradient(50% 55% at 50% 55%,rgba(20,10,5,.22),transparent 85%),
   linear-gradient(to bottom,rgba(18,11,7,.25),transparent 20%,transparent 80%,rgba(18,11,7,.35));
   box-shadow:inset 0 0 60px rgba(10,5,2,.35);}
-.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.08;z-index:2;mix-blend-mode:overlay;
+.grain{display:none;position:absolute;inset:-50%;pointer-events:none;opacity:.08;z-index:2;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 @keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
@@ -254,12 +256,12 @@ canvas.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1.4s cubic-bezier(.16,1,.3,1),transform 1.6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0s)*.5);will-change:opacity,transform}
 .a-rule.rv{transform:scaleX(0)}
 .about-anna.rv{transform:translateY(18px)}
-.rv.in{opacity:1;transform:none}
+.rv.in{opacity:1;transform:none;will-change:auto}
 
 /* ---------- ОБЩЕЕ ДЛЯ ТЁМНЫХ ЭКРАНОВ ---------- */
 .dark{position:relative;overflow:hidden;color:var(--cream);background:
   radial-gradient(60% 50% at 70% 40%,rgba(120,60,30,.14),transparent 70%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),#0e0a08}
+  url(assets/noise.webp) 0 0/600px 600px,#0e0a08}
 .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(16px,4vw,56px)}
 .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .deco path{fill:none;stroke:rgba(232,178,122,.45);stroke-width:1.2;stroke-dasharray:2400;stroke-dashoffset:2400;transition:stroke-dashoffset 4s var(--ease)}
@@ -509,11 +511,11 @@ footer nav{flex-direction:column;gap:8px}
 .say.show{opacity:1;transform:none}
 .say::after{content:"";position:absolute;right:14px;bottom:-7px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
 html[data-g="m"] .say{border-radius:12px 12px 3px 12px}
-@media (max-width:900px){.say{right:auto;left:66%;top:0;max-width:150px;padding:10px 13px;font-size:12.5px;border-radius:16px 16px 16px 4px;transform-origin:0 100%}.say::after{right:auto;left:14px}}
+@media (max-width:900px){.say{right:auto;left:66%;top:0;max-width:min(150px,calc(50vw - 48px));padding:10px 13px;font-size:12.5px;border-radius:16px 16px 16px 4px;transform-origin:0 100%}.say::after{right:auto;left:14px}}
 @media (prefers-reduced-motion:reduce){.case-side .anna-st,.case-side .blob{opacity:1!important}}
 /* вопросы */
 summary{transition:transform .5s cubic-bezier(.16,1,.3,1),color .4s}
-summary:hover{transform:translateX(8px);color:var(--accent)}
+@media (hover:hover){summary:hover{transform:translateX(8px);color:var(--accent)}}
 @media (max-width:900px){.steps-grid::after{display:none}}
 
 /* ---------- ПОДВАЛ ---------- */
@@ -622,6 +624,32 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   .case p,.m-card p,details p{font-size:15px}
   .wrap{padding-top:56px;padding-bottom:56px}
 }
+
+/* ---------- правки после аудита ---------- */
+html.ad .gsw{display:none}
+.a-facts li:has(.todo),.pr-note .todo{display:none}
+body:has(#form:focus-within) .stick{transform:translateY(105%)!important}
+.btn,.pill,.a-btn{line-height:1.15}
+.btn-ghost{min-height:44px}
+.sound{min-width:44px;min-height:44px;justify-content:center}
+footer a{display:inline-block;padding:8px 0}
+.case-nav button:focus-visible,.form button:focus-visible,.sound:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+:root{--accent-t:#a5481f}html[data-g="m"]{--accent-t:#8f6230}
+.light .eb,.a-eyebrow,.case h4,.meet,.m-tag,.a-facts small{color:var(--accent-t)}
+.form button{background:#b4532a}html[data-g="m"] .form button{background:#8f6230}
+.case-nav small,.a-note,.case-cap{color:#6d5546}
+.sos.safe{margin-top:18px}
+@media (max-width:860px){
+  .deco path{transition:none;stroke-dashoffset:0}
+  .gsw button{min-height:38px;display:inline-flex;align-items:center}
+}
+@media (max-width:600px){.piece img,.chand img{height:auto}}
+@media (max-width:360px){
+  .logo b{font-size:18px}
+  .gsw button{padding:8px 8px;font-size:10.5px;letter-spacing:0}
+  .eyebrow{letter-spacing:.1em}.eyebrow i{display:none}
+  .btn,.stick .pill,.pr-box .pill{padding-left:16px;padding-right:16px;font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){
   .w,.fade,.facts,.sound,header{opacity:1!important;transform:none!important;filter:none!important}
   .rv,.sit figure{opacity:1!important;transform:none!important;filter:none!important}
@@ -650,7 +678,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
         <div class="beam"></div>
       </div>
       <div class="layer" data-depth="9">
-        <div class="chand" id="chand"><img src="assets/chandelier.webp" alt=""></div>
+        <div class="chand" id="chand"><img src="assets/chandelier.webp" width="1774" height="887" alt=""></div>
         <div class="glow lamp"></div>
       </div>
       <div class="layer" data-depth="14">
@@ -696,7 +724,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
     <div class="about-stage">
       <div class="about-bg"></div>
       <div class="glare"></div>
-      <div class="about-anna rv" style="--d:.2s"><img src="assets/anna-notebook.webp" alt="Анна Сироткина с блокнотом в кресле"></div>
+      <div class="about-anna rv" style="--d:.2s"><img src="assets/anna-notebook.webp" loading="lazy" alt="Анна Сироткина с блокнотом в кресле"></div>
       <div class="sunpatch"></div>
       <canvas class="petals" id="petals"></canvas>
     </div>
@@ -710,7 +738,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
 
     <ul class="a-facts">
       <li class="rv" style="--d:.6s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <div><small>Метод</small><b>EMDR (ДПДГ) и&nbsp;гипноз</b></div></li>
+        <div><small>Как работаю</small><b>EMDR (ДПДГ) и&nbsp;гипноз — только с&nbsp;вашего согласия</b></div></li>
       <li class="rv" style="--d:.7s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
         <div><small>Срок</small><b>Краткосрочно — до&nbsp;20&nbsp;встреч</b></div></li>
       <li class="rv" style="--d:.8s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
@@ -736,8 +764,8 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
     <p class="sub rv" style="--d:.2s" data-t="sitsub">Если хотя бы одно из этого про вас — с этим можно работать.</p>
     <div class="sit-grid" id="sits"></div>
     <div class="sit-foot rv" style="--d:.6s">
-      <p data-t="sitfoot">Приходить можно одной. Решать, что делать с отношениями, будете вы.</p>
-      <a class="pill" href="#book">Обсудить мою ситуацию <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <p data-t="sitfoot"></p>
+      <a class="pill" href="#book">Спросить, работаю ли я с этим <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
     </div>
   </div>
 </section>
@@ -798,9 +826,9 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
       </div>
     </div>
     <div class="case-side" id="caseSide">
-      <img class="blob" src="assets/blob.webp" alt="" aria-hidden="true">
+      <img class="blob" src="assets/blob.webp" alt="" aria-hidden="true" loading="lazy">
       <img class="anna-st" src="assets/anna-standing.webp" alt="Анна Сироткина" loading="lazy">
-      <div class="say" id="say" aria-live="polite"><span id="sayText"></span></div>
+      <div class="say" id="say" aria-hidden="true"><span id="sayText"></span></div>
     </div>
   </div>
 </section>
@@ -812,7 +840,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   </svg>
   <div class="wrap">
     <div>
-      <div class="eb rv">Первая встреча — диагностика</div>
+      <div class="eb rv">Первая встреча — разбор ситуации</div>
       <h2 class="h2 rv" style="--d:.1s" data-t="ph">Понять, что происходит, и&nbsp;получить <em>план</em></h2>
       <p class="sub rv" style="--d:.2s" data-t="psub"></p>
       <ul class="bul" id="bul"></ul>
@@ -831,6 +859,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
       </div>
     </div>
     <div class="notfor rv" style="--d:.5s"><b>Ко мне не нужно идти, если…</b><p data-t="notfor"></p></div>
+    <p class="sos safe rv" style="--d:.55s" data-t="safe"></p>
   </div>
 </section>
 
@@ -866,11 +895,11 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
     </div>
     <form class="form rv" style="--d:.3s" id="form" novalidate>
       <h3>Или оставьте контакт</h3>
-      <p>Описывать ситуацию не нужно — только как с вами связаться.</p>
+      <p>Описывать ситуацию не нужно — только как с вами связаться. Отвечу лично.</p>
       <label>Как к вам обращаться<input type="text" name="name" autocomplete="given-name" placeholder="Имя"></label>
       <label>Телефон или ник в мессенджере<input type="text" name="contact" inputmode="text" autocomplete="tel" placeholder="+7… или @ник" required></label>
-      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на обработку персональных данных — <a href="#" data-todo="policy">политика</a></span></label>
-      <button type="submit">Жду ответа от Анны <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <label class="agree"><input type="checkbox" name="agree" required><span>Даю согласие на обработку персональных данных — <a href="#" data-todo="policy">политика</a></span></label>
+      <button type="submit">Отправить контакт <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
       <div class="form-msg" id="formMsg" role="status"></div>
     </form>
   </div>
@@ -901,10 +930,11 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   // --- десктоп/планшет: комната — вставка внутри чёрного фона (как в макете)
   // --- телефон: комната на весь экран, фокус на кушетке
   function fit(){
-    const w = hero.clientWidth, h = hero.clientHeight;
+    const w = hero.clientWidth; if (w > 600) hero.style.minHeight = '';
+    const h = hero.clientHeight;
     let sw, sx, sy, cx, cy;
     const AR = 1672/941;
-    if (w < 600){
+    if (w <= 600){
       // телефон: текст на чёрном фоне, под ним комната-вставка в рамке (как в макете)
       const ch = document.querySelector('.copy').offsetHeight, top = 78;
       const cardTop = top + ch + 26, cardH = Math.max(250, Math.min(420, innerHeight - cardTop - 72));
@@ -956,6 +986,8 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   const birds = document.getElementById('birds');
   const birdSVG = '<svg viewBox="0 0 20 8"><path d="M0 4 Q5 0 10 4 Q15 0 20 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   function flock(){
+    if (hero.classList.contains('off') || document.hidden) return;
+    const bw = birds.clientWidth;
     const n = 2 + Math.floor(Math.random()*3);
     const y = 12 + Math.random()*35, dir = Math.random() < .5 ? 1 : -1, dur = 11000 + Math.random()*6000;
     for (let k=0;k<n;k++){
@@ -965,13 +997,14 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
       b.style.top = (y + (Math.random()*8-4)) + '%';
       b.firstChild.style.animationDuration = (.35 + Math.random()*.2) + 's';
       birds.appendChild(b);
-      const from = dir>0 ? -5 : 105, to = dir>0 ? 105 : -5;
+      const from = (dir>0 ? -.05 : 1.05)*bw, to = (dir>0 ? 1.05 : -.05)*bw;
+      b.style.left = '0';
       b.animate([
-        {left: from+'%', opacity:0, transform:`scale(${s}) translateY(0)`},
+        {opacity:0, transform:`translate(${from}px,0) scale(${s})`},
         {opacity:.8, offset:.1},
-        {transform:`scale(${s}) translateY(-10px)`, offset:.5},
+        {transform:`translate(${(from+to)/2}px,-10px) scale(${s})`, offset:.5},
         {opacity:.8, offset:.9},
-        {left: to+'%', opacity:0, transform:`scale(${s}) translateY(4px)`}
+        {opacity:0, transform:`translate(${to}px,4px) scale(${s})`}
       ], {duration: dur, delay: k*260 + Math.random()*200, easing:'linear', fill:'both'}).onfinish = () => b.remove();
     }
   }
@@ -1006,14 +1039,15 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
 
   // на телефоне адресная строка при прокрутке меняет высоту окна — на это не реагируем, только на смену ширины
   let lastW = innerWidth;
-  fit(); addEventListener('resize', () => { if (innerWidth < 600 && innerWidth === lastW) return; lastW = innerWidth; fit(); });
+  fit(); addEventListener('resize', () => { if (innerWidth <= 600 && innerWidth === lastW) return; lastW = innerWidth; fit(); });
+  if ('ResizeObserver' in window){ let ro; new ResizeObserver(() => { cancelAnimationFrame(ro); ro = requestAnimationFrame(fit); }).observe(document.querySelector('.copy')); }
   // комната показывается только когда все её картинки и шрифты загружены — одним мягким движением
   let sceneReady = false;
   const ready = () => { if (sceneReady) return; sceneReady = true; fit(); hero.classList.add('ready'); startScene(); };
-  const pics = ['room-empty','anna-chair','chandelier','curtains-rug','man-chaise','woman-chaise'].map(n => {
+  const pics = ['room-empty','anna-chair','chandelier','curtains-rug', document.documentElement.dataset.g === 'm' ? 'man-chaise' : 'woman-chaise'].map(n => {
     const im = new Image(); im.src = 'assets/' + n + '.webp'; return im.decode ? im.decode().catch(() => {}) : new Promise(r => { im.onload = im.onerror = r; }); });
   Promise.race([Promise.all([...pics, document.fonts ? document.fonts.ready : 0]), new Promise(r => setTimeout(r, 6000))]).then(ready);
-  if (!reduce) requestAnimationFrame(tick);
+  if (!reduce && innerWidth > 600) requestAnimationFrame(tick);
 
   // --- звук: включается кнопкой или первым кликом по странице, плавно
   const audio = document.getElementById('audio'), btn = document.getElementById('sound');
@@ -1070,25 +1104,25 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   // =====================================================================
   const T = {
     eyebrow:{w:'Краткосрочно · до 20 встреч', m:'Задача · план · срок'},
-    h1:{w:'Мысли не отпускают ни днём, <em>ни ночью</em>', m:'Дома то ссора, <em>то молчание</em>'},
+    h1:{w:'Мысли не отпускают ни днём, <em>ни ночью</em>', m:'На работе держитесь, <em>а&nbsp;дома накрывает</em>'},
     lead:{
-      w:'Измена, расставание, ссоры по кругу. Помогаю успокоиться и решить, что делать дальше, — <b>с планом и сроком</b>, а&nbsp;не&nbsp;годами.',
-      m:'Измена, развод, ссоры по кругу. Разберёмся, что происходит, и составим план. <b>До&nbsp;20&nbsp;встреч</b>, без поиска виноватых.'},
+      w:'Измена, расставание, ссоры по кругу. Помогаю успокоиться и решить, что делать дальше, — <b>с&nbsp;планом и понятным сроком</b>.',
+      m:'Измена, развод, ссоры по кругу. Разберёмся, что происходит, и составим план. <b>До&nbsp;20&nbsp;встреч</b>, без оценок и осуждения.'},
     facts:{
       w:'<span>Конфиденциально</span><span>Можно прийти одной</span><span>План — с первой встречи</span>',
-      m:'<span>Конфиденциально</span><span>План — с первой встречи</span><span>Без обязательств</span>'},
+      m:'<span>Конфиденциально</span><span>Жену приводить не нужно</span><span>План — с первой встречи</span>'},
     sitsub:{w:'Если хотя бы одно из этого про вас — с этим можно работать.', m:'Не обязательно понимать, что с вами. Достаточно узнать ситуацию.'},
-    sitfoot:{w:'Приходить можно одной. Решать, что делать с отношениями, будете вы.', m:'Своей ситуации нет в списке? Напишите в двух словах — отвечу, работаю ли я с этим.'},
-    mh:{w:'Почему коротко, а&nbsp;не&nbsp;<em>годами</em>', m:'Чем именно мы будем заниматься'},
+    sitfoot:{w:'Приходить можно одной. Не уверены, что это ко мне? Напишите в двух словах — отвечу, работаю ли я с таким.', m:'Своей ситуации нет в списке? Напишите в двух словах — отвечу, работаю ли я с этим.'},
+    mh:{w:'Почему у работы есть <em>срок</em>', m:'Чем именно мы будем заниматься'},
     msub:{
-      w:'Я не веду долгих разговоров «обо всём». Мы находим то, что болит сильнее всего, и работаем именно с этим — бережно и в вашем темпе.',
+      w:'Мы не пытаемся охватить всё сразу: находим то, что болит сильнее всего, и работаем именно с этим — бережно и в вашем темпе.',
       m:'Без маятников и «кодирования». Перед каждым приёмом объясняю, что буду делать и зачем. От любого метода можно отказаться.'},
     e_h:{w:'Когда воспоминание не отпускает', m:'Когда «включает», будто всё происходит сейчас'},
     e_p:{
-      w:'EMDR помогает «переварить» тяжёлые моменты, чтобы они перестали вызывать такую острую реакцию. Вы ненадолго удерживаете в памяти болезненный момент и следите глазами за движением моей руки. Пересказывать всё в подробностях не нужно: достаточно, что вы сами знаете, о чём думаете.',
+      w:'EMDR помогает «переварить» тяжёлые моменты, чтобы они вызывали менее острую реакцию. Вы ненадолго удерживаете в памяти болезненный момент и следите глазами за движением моей руки. Пересказывать всё в подробностях не нужно: достаточно, что вы сами знаете, о чём думаете.',
       m:'EMDR — способ переработать воспоминание, которое до сих пор выбивает из колеи: момент, когда узнали об измене, сцена ссоры, день, когда она ушла. Вы коротко удерживаете его в голове и следите глазами за моей рукой — сериями по 20–30 секунд. Вы в сознании, подробно рассказывать не обязаны и можете остановить процесс в любой момент.'},
     e_s:{
-      w:'Всемирная организация здравоохранения рекомендует EMDR при последствиях травматического стресса. В теме отношений я применяю его там, где есть конкретное тяжёлое воспоминание.',
+      w:'ВОЗ рекомендует EMDR при посттравматическом стрессовом расстройстве (рекомендации 2013 года). Измена или расставание — не всегда такая травма; применяю метод там, где есть конкретное тяжёлое воспоминание.',
       m:'ВОЗ рекомендует EMDR при посттравматическом стрессе (рекомендации 2013 года). В теме отношений применяю его только там, где есть конкретное тяжёлое воспоминание; саму ссору он не «лечит».'},
     g_h:{w:'Спокойное, сосредоточенное состояние', m:'Не эстрада и не потеря контроля'},
     g_p:{
@@ -1098,29 +1132,32 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
       w:'Рассказывать лишнее или делать что-то против своей воли вы не будете. Не хотите гипноз — работаем без него.',
       m:'Использую как вспомогательный инструмент: снизить напряжение и закрепить новые реакции. Не хотите — работаем без него.'},
     mline:{
-      w:'Какой метод подойдёт и нужен ли он вообще, обсуждаем на первой встрече. Ничего не делаю без вашего согласия.',
-      m:'Какой метод уместен и нужен ли он вообще — решаем после диагностики. Вы можете отказаться от любого.'},
+      w:'Какой метод подойдёт и нужен ли он вообще, обсуждаем на первой встрече. Ничего не делаю без вашего согласия. После EMDR день-два возможны усталость, яркие сны или всплеск чувств — это обсуждаем заранее. Если вы беременны, у вас эпилепсия, психиатрический диагноз или вы принимаете препараты — скажите до начала.',
+      m:'Какой метод уместен и нужен ли он вообще — решаем после первой встречи. Вы можете отказаться от любого. После EMDR день-два возможны усталость, яркие сны или всплеск чувств — это обсуждаем заранее. Если вы беременны, у вас эпилепсия, психиатрический диагноз или вы принимаете препараты — скажите до начала.'},
     sth:{w:'От первой встречи до&nbsp;<em>завершения</em>', m:'План, срок и точки контроля'},
     stfoot:{
-      w:'Кому-то хватает 5–8 встреч, кому-то нужны все 20. Заканчиваем, когда цель достигнута или когда вы решите остановиться — «дохаживать» не обязательно.',
+      w:'Кому-то хватает 5–8 встреч, кому-то нужны все 20. Заканчиваем, когда цель достигнута или когда вы решите остановиться — «дохаживать» не обязательно. Гарантировать результат не могу — обещаю честно говорить, есть ли движение.',
       m:'Кому-то хватает 5–8 встреч, кому-то нужны все 20. Гарантировать результат я не могу, но обещаю честно говорить, движемся мы или нет.'},
-    ch:{w:'От «по кругу» — к&nbsp;<em>ясности</em>', m:'Запрос, работа, что изменилось'},
+    ch:{w:'Запрос, работа, <em>что изменилось</em>', m:'Запрос, работа, что изменилось'},
     aquote:{w:'Можно сказать то, что не&nbsp;скажешь даже близким', m:'Я не судья и не адвокат вашей жены. Мой клиент — вы'},
     ph:{w:'Понять, что происходит, и&nbsp;получить <em>план</em>', m:'Разбор ситуации и план на руках'},
     psub:{
       w:'Вы рассказываете столько, сколько готовы. В конце я говорю, как вижу ситуацию, что предлагаю делать и сколько примерно встреч понадобится.',
       m:'Разбираем факты, ваши реакции и то, чего вы хотите на выходе. В конце — план: над чем работаем, каким способом, сколько примерно встреч.'},
     notfor:{
-      w:'…вам нужен врач или рецепт; вы ждёте, что я изменю партнёра или скажу, уходить вам или остаться; дома небезопасно — партнёр бьёт или угрожает (тогда сначала 112 и кризисный центр, это не «сложные отношения» и не ваша вина). В этих случаях подскажу, к кому обратиться.',
-      m:'…вам нужен врач или рецепт; вы хотите, чтобы я повлияла на жену или помогла её вернуть; вам нужен свидетель или заключение для суда. В этих случаях подскажу, к кому обратиться.'},
+      w:'…вам нужен врач или рецепт; вы ждёте, что я изменю партнёра или скажу, уходить вам или остаться. В этих случаях подскажу, к кому обратиться.',
+      m:'…вам нужен врач или рецепт; вы ждёте, что я уговорю жену или изменю её вместо вас; вам нужен свидетель или заключение для суда. В этих случаях подскажу, к кому обратиться. Если хотите сохранить семью — с этим ко мне: работаем с тем, что зависит от вас.'},
+    safe:{
+      w:'<b>Если дома небезопасно</b> — партнёр бьёт, угрожает или контролирует — это не «сложные отношения» и не ваша вина. При опасности звоните <b>112</b>. Напишите мне: помогу найти кризисный центр и обсудим, чем могу быть полезна.',
+      m:'<b>Если не получается остановиться с алкоголем</b> — сначала к наркологу, подскажу, как это сделать. Если есть мысли о самоубийстве — не ждите записи, звоните <b>112</b>.'},
     fsub:{w:'Отвечаю честно — в том числе там, где обещать ничего не могу.', m:'Коротко и по делу. Там, где обещать нечего, — так и говорю.'},
-    bh:{w:'Напишите — и&nbsp;мы выберем <em>время</em>', m:'Запись на первую встречу'},
+    bh:{w:'Напишите — запишу или <em>отвечу на вопрос</em>', m:'Записаться или задать вопрос'},
     bsub:{
-      w:'Писать можно коротко: «хочу записаться». Описывать ситуацию заранее не нужно.',
-      m:'Достаточно написать «хочу записаться». Без звонков и рассылок.'},
+      w:'Можно коротко: «хочу записаться» или один вопрос — «работаете ли вы с таким?». Описывать всё заранее не нужно.',
+      m:'Достаточно написать «хочу записаться» или задать один вопрос. Без звонков и рассылок.'},
     bnote:{
       w:'Отвечаю лично. Если я сейчас не отвечаю — значит, кого-то внимательно слушаю.',
-      m:'Отвечаю лично. О вашем обращении не узнает никто — ни на работе, ни дома.'}
+      m:'Отвечаю лично. От меня о вашем обращении не узнает никто.'}
   };
   const SITS = {
     w:[
@@ -1136,14 +1173,14 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   };
   const STEPS = {
     w:[
-      {h:'Первая встреча — диагностика', p:'Вы рассказываете, что происходит, — столько, сколько готовы. В конце говорю, как вижу ситуацию и что предлагаю. Если запрос не ко мне — скажу прямо.'},
+      {h:'Первая встреча — разбор ситуации', p:'Вы рассказываете, что происходит, — столько, сколько готовы. В конце говорю, как вижу ситуацию и что предлагаю. Если запрос не ко мне — скажу прямо.'},
       {h:'Цель и срок', p:'Формулируем, что должно измениться для вас: например, «спать без прокручивания» или «говорить с мужем без срыва». Определяем число встреч — до 20.'},
       {h:'Работа', p:'Разговор, EMDR, гипноз — что подходит под задачу и на что вы согласны. Периодически сверяемся с целью: что сдвинулось, что нет.'},
       {h:'Завершение', p:'Подводим итог: что изменилось, на что вы теперь опираетесь и что делать, если снова станет трудно.'}],
     m:[
-      {h:'Диагностика — 1 встреча', p:'Разбираем, что происходит: факты, ваши реакции, чего вы хотите на выходе. В конце — план. Если вопрос не ко мне, скажу сразу.'},
-      {h:'Опора — встречи 2–4', p:'Сначала то, что мешает жить прямо сейчас: сон, срывы, навязчивые мысли. Даю конкретные приёмы на время между встречами.'},
-      {h:'Основная работа — 5–15', p:'Работаем с причинами: воспоминаниями, которые «включают», привычными реакциями в конфликте. Каждые 4–5 встреч — сверка.'},
+      {h:'Разбор ситуации — 1 встреча', p:'Разбираем, что происходит: факты, ваши реакции, чего вы хотите на выходе. В конце — план. Если вопрос не ко мне, скажу сразу.'},
+      {h:'Опора — примерно встречи 2–4', p:'Сначала то, что мешает жить прямо сейчас: сон, срывы, навязчивые мысли. Даю конкретные приёмы на время между встречами.'},
+      {h:'Основная работа — примерно 5–15', p:'Работаем с причинами: воспоминаниями, которые «включают», привычными реакциями в конфликте. Каждые 4–5 встреч — сверка.'},
       {h:'Завершение — 2–3 встречи', p:'Проверяем результат по вашим же критериям с первой встречи. Разбираем, что делать, если старое вернётся. Заканчиваем.'}]
   };
   const BUL = {
@@ -1154,7 +1191,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
     w:[
       {t:'После измены', q:'Не могу перестать представлять их вместе', start:'36 лет, двое детей. Три месяца назад узнала об измене мужа. Проверяет телефон по десять раз в день, срывается при детях.',
        work:'EMDR — с навязчивыми образами и моментом, когда всё узнала. Способы останавливать себя перед проверкой телефона. Отдельно — чего она сама хочет от этого брака, без давления «надо простить ради детей».',
-       res:'Картинки перестали возникать сами собой', sm:'Сон восстановился. Спокойно сказала мужу, какие условия ей нужны. Решение о браке приняла сама.', n:'≈ 12 встреч'},
+       res:'Картинки возникают редко и не выбивают', sm:'Сон стал лучше. Спокойно сказала мужу, какие условия ей нужны. Решение о браке приняла сама.', n:'≈ 12 встреч'},
       {t:'Ссоры по кругу', q:'Я кричу, он молчит сутками. Потом я же и мирюсь', start:'41 год, 15 лет в браке. Ссоры из-за любой мелочи, усталость.',
        work:'Что происходит с ней за секунды до срыва. Откуда знакомое чувство «меня не слышат» — с ранними ситуациями работали в EMDR. Навык говорить о важном коротко и до точки кипения.',
        res:'Срывов стало заметно меньше', sm:'Муж на встречи не приходил. Часть разногласий осталась — она иначе на них реагирует.', n:'≈ 9 встреч'},
@@ -1175,34 +1212,37 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   const FAQ = {
     w:[
       ['Муж не пойдёт — какой смысл идти одной?', 'Я работаю с вами, а не с парой: с вашими реакциями, границами и решениями. Когда меняется один человек, часто меняется и разговор в паре. Изменится ли муж — обещать не могу. Что станет яснее вам — над этим и работаем.'],
-      ['Стыдно рассказывать', 'Вы рассказываете столько, сколько готовы. В EMDR не нужно пересказывать всё в подробностях. Сказанное остаётся между нами; исключение — угроза чьей-то жизни. И удивить меня трудно: с похожим приходят многие.'],
+      ['Стыдно рассказывать', 'Вы рассказываете столько, сколько готовы. В EMDR не нужно пересказывать всё в подробностях. Сказанное остаётся между нами; исключения — угроза чьей-то жизни и случаи, когда закон обязывает ответить на официальный запрос. С похожим ко мне приходят часто. Оценивать вас я не буду.'],
       ['А вдруг скажете разводиться?', 'Не скажу. Решать, оставаться или уходить, — не моя работа и не моё право. Моя — помочь вам успокоиться настолько, чтобы решение было вашим, а не продиктованным страхом, обидой или усталостью.'],
-      ['Дорого, лучше потрачу на детей', 'Понимаю. Поэтому работа ограничена по сроку, а на первой встрече вы получаете план и примерное число встреч — и решаете, по силам ли это сейчас. Ваше состояние — тоже часть жизни семьи. Уговаривать не буду.'],
+      ['Дорого, лучше потрачу на детей', 'Понимаю. Поэтому работа ограничена по сроку, а на первой встрече вы получаете план и примерное число встреч — и решаете, по силам ли это сейчас. Отложить — тоже нормальное решение. Уговаривать не буду.'],
       ['Гипноз — страшно', 'Это не сцена и не «отключка». Вы в сознании, всё слышите и можете остановиться в любой момент. Не хотите гипноз — работаем без него, это ваше решение.'],
       ['Уже ходила к психологу — не помогло', 'Так бывает: не подошёл метод или специалист. Расскажите на первой встрече, что именно не сработало, — учту. У меня работа с планом и сроком: если сдвигов нет, обсуждаем это открыто, а не продолжаем по инерции.'],
       ['Сколько встреч мне понадобится?', 'Зависит от запроса. Примерное число называю в конце первой встречи; верхняя граница — 20. Бывает, что хватает меньшего.'],
       ['Что, если после первой встречи пойму, что мне не подходит?', 'Тогда мы просто не продолжаем. Первая встреча ни к чему не обязывает: вы уходите с пониманием ситуации и планом, которым можете воспользоваться как угодно.'],
+      ['А если я расплачусь или после встречи станет хуже?', 'Плакать здесь можно, «держать лицо» не нужно. После работы с тяжёлым воспоминанием день-два бывает усталость или всплеск чувств — заранее договариваемся, что с этим делать. Темп выбираете вы.'],
       ['Я принимаю лекарства или наблюдаюсь у врача', 'Скажите об этом на первой встрече — это важно для выбора метода. Психологическая работа не заменяет лечение и не отменяет назначений врача.']],
     m:[
-      ['Психолог — это для слабых', 'Сюда приходят не те, кто сломался, а те, кто решил разобраться, пока не стало хуже. К юристу или врачу вы идёте, когда вопрос не решается сам. Здесь то же: задача, план, срок.'],
+      ['Психолог — это для слабых', 'Сюда приходят и те, кто держится из последних сил, и те, кто хочет разобраться заранее. Обратиться — это действие, а не слабость. К юристу или врачу вы идёте, когда вопрос не решается сам. Здесь то же: задача, план, срок.'],
       ['Женщина-психолог встанет на сторону жены', 'Я не судья и не адвокат вашей жены. Мой клиент — вы, и работаю я с вашими задачами. Если покажется, что я вас осуждаю или защищаю её, — скажите прямо, разберём это сразу.'],
       ['Будете годами тянуть деньги', 'Работаю краткосрочно: до 20 встреч. На первой называю примерное число и план. Каждые 4–5 встреч сверяемся: что изменилось, есть ли смысл продолжать. Остановиться можно в любой момент, без объяснений.'],
       ['Я не умею говорить о чувствах', 'И не нужно. Начнём с фактов: что произошло, что вы делаете, чего хотите. В EMDR подробно рассказывать вообще не требуется. Слова для остального обычно появляются по ходу.'],
-      ['Узнают на работе или узнает жена', 'От меня — не узнают. Я не сообщаю никому даже сам факт обращения. Исключение одно: прямая угроза жизни, вашей или чужой. Об этом говорю на первой встрече.'],
-      ['9 700 ₽ за разговор — дорого', 'За эту встречу вы получаете разбор ситуации и план: с чем работаем, каким способом, сколько примерно встреч. Дальше решаете сами. Обязательства продолжать нет.'],
+      ['Узнают на работе или узнает жена', 'От меня — не узнают. Я не сообщаю никому даже сам факт обращения. Исключения: прямая угроза жизни, вашей или чужой, и случаи, когда закон обязывает ответить на официальный запрос. Об этом говорю на первой встрече.'],
+      ['9 700 ₽ за разговор — дорого', 'За эту встречу вы получаете разбор ситуации и план: с чем работаем, каким способом, сколько примерно встреч. Число встреч называю в конце первой — и только потом вы решаете, продолжать ли. Обязательства нет.'],
       ['Проблема не во мне — это она должна меняться', 'Изменить другого человека я не помогу. Работаем с тем, что зависит от вас: реакции, решения, то, как вы говорите и что выбираете. Иногда этого хватает, чтобы ситуация сдвинулась. Иногда — чтобы принять решение.'],
-      ['Вы скажете, разводиться или нет?', 'Нет. Это ваше решение, и я не знаю, какое правильное. Моя задача — чтобы вы принимали его в ясной голове, а не на эмоциях или из страха.'],
+      ['Вы скажете, разводиться или нет?', 'Нет. Это ваше решение, и я не знаю, какое правильное. Моя задача — чтобы вы принимали его в ясной голове, а не в остром состоянии и не из страха.'],
+      ['Боюсь, что однажды не сдержусь', 'Об этом здесь можно говорить прямо, без ярлыков. Работаем над тем, чтобы вы замечали вспышку и останавливались раньше. Если есть риск, что кто-то пострадает, первым делом договариваемся о мерах безопасности — это условие работы.'],
+      ['Я принимаю лекарства или наблюдаюсь у врача', 'Скажите об этом на первой встрече — это важно для выбора метода. Психологическая работа не заменяет лечение и не отменяет назначений врача.'],
       ['Нужно ли приходить с женой?', 'Нет. Работаю с вами один на один: с вашими реакциями и решениями.']]
   };
 
   // реплики Анны на экране с примерами: общие и по одной к каждому примеру
   const SAY = {
-    w:['Здесь можно говорить как есть', 'Я не ищу виноватых', 'Решение остаётся за вами', 'Сначала — чтобы стало легче дышать', 'Идём в вашем темпе'],
-    m:['Начнём с фактов. Чувства — по ходу', 'Я не на чьей-то стороне', 'План будет уже на первой встрече', 'Остановиться можно в любой момент', 'Без поиска виноватых']
+    w:['Здесь можно говорить как есть', 'Здесь вас не оценивают', 'Решение остаётся за вами', 'Начинаем с того, что тяжелее всего сейчас', 'Идём в вашем темпе'],
+    m:['Начнём с фактов. Чувства — по ходу', 'Я не решаю, кто прав', 'Первый план — в конце первой встречи', 'Остановиться можно в любой момент', 'Без оценок и осуждения']
   };
   const CASE_SAY = {
-    w:['С этим приходят чаще, чем кажется', 'Смотрим, что происходит за секунду до срыва', 'Отпустить — тоже работа. И она конечна'],
-    m:['Решение — ваше. Моя задача — ясная голова', 'Вспышку можно поймать заранее', 'Сначала сон и режим. Потом остальное']
+    w:['С этим приходят чаще, чем кажется', 'Смотрим, что происходит за секунду до срыва', 'Отпускать — тоже работа. У неё есть этапы'],
+    m:['Решение — ваше. Моя задача — ясная голова', 'Учимся замечать вспышку до срыва', 'Часто начинаем со сна — появляются силы']
   };
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
@@ -1224,9 +1264,10 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
       <div class="result"><h4 style="margin-top:0">Что изменилось</h4><b>${c.res}</b><small>${c.sm}</small><span class="meet">${c.n}</span></div>`;
     [...tabsEl.children].forEach((t,k) => t.setAttribute('aria-selected', k===i));
     cnt.textContent = `${pad(i+1)} / ${pad(list.length)}`;
-    if (!animate){ caseEl.innerHTML = html; return; }
+    clearTimeout(renderCase.t);
+    if (!animate){ caseEl.classList.remove('out'); caseEl.innerHTML = html; return; }
     caseEl.classList.add('out');
-    setTimeout(() => { caseEl.innerHTML = html; caseEl.classList.remove('out'); }, 260);
+    renderCase.t = setTimeout(() => { caseEl.innerHTML = html; caseEl.classList.remove('out'); }, 260);
   }
   tabsEl.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t){ ci = +t.dataset.i; renderCase(ci, true); } });
   $('prev').onclick = () => { ci = (ci+CASES[G].length-1)%CASES[G].length; renderCase(ci, true); };
@@ -1272,7 +1313,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   // закреплённая панель записи: появляется после первого экрана, прячется у блока записи
   new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('sc', !e.isIntersecting)), {threshold:.25}).observe(hero);
   new IntersectionObserver(es => es.forEach(e => hero.classList.toggle('off', !e.isIntersecting))).observe(hero);
-  new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('atbook', e.isIntersecting)), {threshold:.2}).observe($('book'));
+  new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('atbook', e.isIntersecting)), {threshold:0, rootMargin:'0px 0px -120px 0px'}).observe($('book'));
 
   // форма: адрес отправки подключается, когда появятся контакты Анны
   const FORM_ENDPOINT = '';
@@ -1315,10 +1356,10 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
     });
     requestAnimationFrame(petalTick);
   }
-  sizePetals(); addEventListener('resize', sizePetals);
+  sizePetals(); let pw0 = innerWidth; addEventListener('resize', () => { if (innerWidth === pw0) return; pw0 = innerWidth; sizePetals(); });
   if (!reduce) requestAnimationFrame(petalTick);
 
-  document.addEventListener('visibilitychange', () => { if (document.hidden && on) audio.pause(); else if (on) audio.play(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && on) audio.pause(); else if (on) audio.play().catch(()=>{}); });
 })();
 </script>
 </body>
