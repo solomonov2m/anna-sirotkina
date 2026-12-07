@@ -662,8 +662,8 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
     </div>
   </div>
 
-  <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Звуки леса" title="Звуки леса">
-    <span class="bars"><i></i><i></i><i></i><i></i></span><span id="soundLabel" hidden>Включить звуки леса</span>
+  <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Звук">
+    <span class="bars"><i></i><i></i><i></i><i></i></span>
   </button>
   <div class="facts" data-t="facts"><span>Конфиденциально</span><span>Можно прийти одной</span><span>План — с первой встречи</span></div>
     <audio id="audio" src="assets/forest.mp3" loop preload="none"></audio>
@@ -990,7 +990,7 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   if (!reduce) requestAnimationFrame(tick);
 
   // --- звук: включается кнопкой или первым кликом по странице, плавно
-  const audio = document.getElementById('audio'), btn = document.getElementById('sound'), label = document.getElementById('soundLabel');
+  const audio = document.getElementById('audio'), btn = document.getElementById('sound');
   const TARGET = .22; let on = false, userMuted = false, fadeT;
   // очень плавный вход (~8 с), чтобы звук «появлялся» незаметно
   function fadeTo(v, done){
@@ -1004,10 +1004,10 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
   }
   function start(){
     audio.volume = 0;
-    audio.play().then(() => { on = true; btn.classList.add('on'); btn.setAttribute('aria-pressed','true'); label.textContent = 'Звуки леса'; fadeTo(TARGET); }).catch(()=>{});
+    audio.play().then(() => { on = true; btn.classList.add('on'); btn.setAttribute('aria-pressed','true'); fadeTo(TARGET); }).catch(()=>{});
   }
   function stop(){
-    on = false; btn.classList.remove('on'); btn.setAttribute('aria-pressed','false'); label.textContent = 'Включить звуки леса';
+    on = false; btn.classList.remove('on'); btn.setAttribute('aria-pressed','false');
     fadeTo(0, () => audio.pause());
   }
   btn.addEventListener('click', e => { e.stopPropagation(); if (on){ userMuted = true; stop(); } else { userMuted = false; start(); } });
