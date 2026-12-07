@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Сироткина — психолог, краткосрочная терапия</title>
+<meta name="description" content="Психолог Анна Сироткина. Измена, расставание, ссоры по кругу: краткосрочная работа до 20 встреч, план — с первой встречи. EMDR (ДПДГ) и гипноз.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/room-empty.webp">
+<style>
+:root{
+  --ink:#1a120d; --cream:#fbf1e6; --cream-2:#f3e2cf; --accent:#c8653a; --gold:#e8b27a; --paper:#fbf2e8; --tint:#f6dcc6; --card:#fff8f0; --r:999px;
+  --ease: cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#120c08;color:var(--cream);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(60% 50% at 50% 55%,rgba(120,60,30,.16),transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    #0e0a08;}
+
+/* тонкие золотые линии на чёрном фоне */
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lines path{fill:none;stroke:url(#lg);stroke-width:1.4;stroke-linecap:round;
+  stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 4.5s .6s var(--ease) forwards, lsway 14s 5s ease-in-out infinite alternate}
+.lines path:nth-child(2){animation-delay:.9s,6s}.lines path:nth-child(3){animation-delay:1.2s,7s}.lines path:nth-child(4){animation-delay:1.5s,5.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes lsway{to{transform:translate(6px,-8px)}}
+
+/* сцена — «окно» в комнату внутри чёрного фона; все слои стоят в % от картинки комнаты (1672×941) */
+.stage{position:absolute;z-index:1;top:var(--sy,50%);left:var(--sx,50%);width:var(--sw,100vw);aspect-ratio:1672/941;
+  transform:translate(-50%,-50%);overflow:hidden;border-radius:3px;
+  box-shadow:0 50px 120px -20px rgba(0,0,0,.85),0 0 0 1px rgba(232,178,122,.14);
+  opacity:0;animation:boxIn 1.4s .1s var(--ease) forwards}
+@keyframes boxIn{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+.cam{position:absolute;inset:0;transform-origin:50% 60%;animation:kenburns 40s var(--ease) infinite alternate;}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.045) translate(-.4%,-.3%)}}
+.layer{position:absolute;inset:0;will-change:transform;transition:transform 1.2s var(--ease)}
+/* комната сначала приглушена («тяжело»), после включения люстры теплеет и светлеет («отпустило») */
+.room{background:url(assets/room-empty.webp) center/100% 100% no-repeat;filter:brightness(.42) saturate(.55);transition:filter 2.4s var(--ease)}
+.hero.lit .room{filter:none}
+@keyframes fadeIn{to{opacity:1}}
+
+/* небо в окне: дымка и птицы обрезаются рамой окна */
+.window{position:absolute;left:23.4%;top:25.3%;width:52.8%;height:39.6%;overflow:hidden;pointer-events:none}
+.window::after{content:"";position:absolute;inset:0;background:rgba(28,12,5,.56);-webkit-backdrop-filter:blur(7px) saturate(.85);backdrop-filter:blur(7px) saturate(.85)}
+.haze{position:absolute;inset:-20% -40%;background:
+  radial-gradient(40% 30% at 30% 40%,rgba(255,214,170,.22),transparent 70%),
+  radial-gradient(35% 25% at 70% 30%,rgba(255,190,150,.18),transparent 70%);
+  animation:drift 40s linear infinite alternate;mix-blend-mode:screen}
+@keyframes drift{to{transform:translateX(18%)}}
+.bird{position:absolute;width:14px;height:6px;opacity:0;color:#3a2117}
+.bird svg{width:100%;height:100%;animation:flap .45s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+
+/* солнце и свет люстры */
+.glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 2.4s var(--ease)}
+.hero.lit .glow{opacity:1}
+.sun{left:70.8%;top:43.4%;width:24%;aspect-ratio:1;translate:-50% -50%;
+  background:radial-gradient(circle,rgba(255,214,140,.6) 0%,rgba(255,160,80,.2) 35%,transparent 68%)}
+.hero.lit .sun{animation:breathe 7s 2.4s ease-in-out infinite}
+.lamp{left:50%;top:20%;width:46%;aspect-ratio:1.7;translate:-50% -50%;
+  background:radial-gradient(closest-side,rgba(255,230,175,.75),rgba(255,195,125,.22) 50%,transparent)}
+.hero.lit .lamp{animation:breathe 9s 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1;scale:1}50%{opacity:.8;scale:1.05}}
+/* «вдох-выдох»: тёплая волна света раз в 9 секунд */
+.exhale{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
+  background:radial-gradient(70% 60% at 50% 45%,rgba(255,214,160,.9),transparent 75%)}
+.hero.lit .exhale{animation:exhale 9s 3s ease-in-out infinite}
+@keyframes exhale{0%,100%{opacity:0}45%{opacity:.5}}
+
+/* лучи из окна по полу */
+.beam{position:absolute;left:18%;top:70%;width:60%;height:26%;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,210,150,.7) 48%,transparent 66%);
+  transform:skewX(-30deg);filter:blur(10px);transition:opacity 2.4s}
+.hero.lit .beam{opacity:1;animation:sweep 14s ease-in-out infinite alternate}
+@keyframes sweep{from{translate:-10% 0}to{translate:16% 0}}
+
+/* шторы и ковёр — вырезаются из одного листа assets/curtains-rug.webp */
+.spr{position:absolute;background:url(assets/curtains-rug.webp) no-repeat;pointer-events:none;
+  filter:brightness(.5) saturate(.6);transition:filter 2.4s var(--ease)}
+.hero.lit .spr{filter:none}
+.curt{top:22.4%;width:6.8%;height:51.4%;background-size:720.7% 158.15%;transform-origin:50% 0;transform:scaleY(0);opacity:0}
+.curt.l{left:21.7%;background-position:15.9% 12.43%}
+.curt.r{left:71.4%;background-position:84.03% 12.43%}
+.curt.in{animation:unfurl 1.6s var(--ease) forwards, breeze 8s 1.6s ease-in-out infinite}
+.curt.r.in{animation-delay:.15s,1.75s;animation-duration:1.6s,9.5s}
+@keyframes unfurl{from{transform:scaleY(0);opacity:0}30%{opacity:1}to{transform:scaleY(1);opacity:1}}
+@keyframes breeze{0%,100%{transform:skewX(0) scaleX(1)}40%{transform:skewX(.9deg) scaleX(1.025)}75%{transform:skewX(-.5deg) scaleX(.99)}}
+.rug{left:19.5%;top:77.6%;width:61%;height:14.6%;background-size:109.86% 480.1%;background-position:49.3% 94.63%;
+  opacity:0;clip-path:inset(0 100% 0 0)}
+.rug.in{animation:unroll 1.7s var(--ease) forwards}
+@keyframes unroll{from{opacity:0;clip-path:inset(0 100% 0 0)}25%{opacity:1}to{opacity:1;clip-path:inset(0 0 0 0)}}
+
+/* люстра: опускается с потолка, качается и загорается */
+.chand{position:absolute;left:40%;top:7.4%;width:20%;transform-origin:50% 0;transform:translateY(-140%)}
+.chand img{width:100%;display:block;filter:brightness(.28) saturate(.15)}
+.hero.lit .chand img{animation:lightOn 1.5s ease-out forwards}
+@keyframes lightOn{0%{filter:brightness(.28) saturate(.15)}8%{filter:brightness(.9) saturate(.8)}14%{filter:brightness(.4) saturate(.3)}26%{filter:brightness(1.7) saturate(1.1) drop-shadow(0 0 3vw rgba(255,224,160,.95))}100%{filter:brightness(1.12) saturate(1.05) drop-shadow(0 0 1.8vw rgba(255,214,150,.7))}}
+.chand.in{animation:drop 2s var(--ease) forwards, swing 7s 2s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(-140%) rotate(0)}55%{transform:translateY(2%) rotate(1.6deg)}75%{transform:translateY(-.6%) rotate(-1deg)}90%{transform:translateY(0) rotate(.5deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes swing{0%,100%{transform:rotate(0)}30%{transform:rotate(.55deg)}70%{transform:rotate(-.55deg)}}
+
+/* мебель с людьми: въезжает и мягко «садится» */
+.piece{position:absolute}
+.piece img{position:relative;width:100%;display:block}
+.piece::before{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:12%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(30,10,2,.55),transparent);filter:blur(6px);opacity:0;transition:opacity 1.2s .9s}
+.piece.in::before{opacity:1}
+.anna{left:9.3%;top:56.2%;width:21.5%;opacity:0;transform:translateX(-28%)}
+.man{left:57%;top:62.3%;width:36.5%;opacity:0;transform:translateX(22%)}
+.piece.in{animation:settle 1.9s var(--ease) forwards}
+@keyframes settle{0%{opacity:0}35%{opacity:1}70%{transform:translateX(0) translateY(-.8%)}100%{opacity:1;transform:none}}
+.piece.in img{animation:calm 6.5s 2.2s ease-in-out infinite}
+.man.in img{animation-duration:7.5s}
+@keyframes calm{0%,100%{transform:translateY(0)}50%{transform:translateY(-.35%)}}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-.6deg) translateY(-.5px)}}
+@keyframes manIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* пылинки */
+canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+
+/* затемнения для читаемости */
+.scrim{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(50% 55% at 50% 55%,rgba(20,10,5,.22),transparent 85%),
+  linear-gradient(to bottom,rgba(18,11,7,.25),transparent 20%,transparent 80%,rgba(18,11,7,.35));
+  box-shadow:inset 0 0 60px rgba(10,5,2,.35);}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.08;z-index:2;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+
+.hero.off *{animation-play-state:paused!important}
+.mframe{display:none}
+
+/* ---------- ШАПКА ---------- */
+header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  padding:28px clamp(16px,4vw,56px);opacity:0;animation:down 1s .15s var(--ease) forwards}
+@keyframes down{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.logo{color:var(--cream);text-decoration:none;line-height:1}
+.logo b{display:block;font:600 26px/1 "Cormorant Garamond",serif;letter-spacing:.01em}
+.logo span{display:block;white-space:nowrap;margin-top:6px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
+nav{display:flex;gap:clamp(14px,2.2vw,40px);white-space:nowrap}
+nav a,.phone{color:var(--cream);text-decoration:none;font-size:14px;position:relative;opacity:.88;transition:opacity .3s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav a:hover{opacity:1}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.phone{font-size:15px;letter-spacing:.02em}
+
+/* ---------- ТЕКСТ ---------- */
+.copy{position:absolute;z-index:4;left:var(--cx,50%);top:var(--cy,51%);transform:translate(-50%,-50%);width:min(calc(var(--sw,100vw)*.41),92vw);text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;font-size:clamp(10px,calc(var(--sw,100vw)*.0085),12px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  padding:9px 18px;border-radius:999px;background:rgba(24,11,5,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(232,178,122,.4)}
+.eyebrow i{width:28px;height:1px;background:currentColor;opacity:.7}
+h1{margin:.28em 0 .26em;font:600 clamp(30px,calc(var(--sw,100vw)*.044),72px)/1 "Cormorant Garamond",serif;letter-spacing:-.01em;
+  color:#fff;text-shadow:0 1px 2px rgba(20,8,2,.9),0 2px 12px rgba(20,8,2,.6)}
+h1 em{font-style:italic;color:#ffd9a3}
+.w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(8px);
+  animation:word 1.1s var(--ease) forwards;animation-delay:calc(var(--hd,.45s) + var(--i)*.06s)}
+@keyframes word{to{opacity:1;transform:none;filter:blur(0)}}
+.lead{max-width:620px;font-weight:600;margin:0 auto;font-size:clamp(14px,calc(var(--sw,100vw)*.0135),18px);line-height:1.55;color:#fff;
+  text-shadow:0 1px 2px rgba(25,10,3,.9),0 2px 10px rgba(25,10,3,.6)}
+.lead b{color:var(--cream);font-weight:600}
+.fade{opacity:0;transform:translateY(12px);animation:up 1s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.actions{margin-top:calc(var(--sw,100vw)*.02);display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:var(--r);
+  font:600 15px/1 Manrope,sans-serif;text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s}
+.btn-main{background:var(--cream);color:var(--ink);box-shadow:0 10px 40px rgba(200,101,58,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(200,101,58,.5)}
+.btn-main::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);
+  animation:shine 5s 3.5s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn-main svg{transition:transform .4s var(--ease)}
+.btn-main:hover svg{transform:translateX(5px)}
+.btn-ghost{color:#fff;padding:9px 18px;font-size:13px;border:1px solid rgba(251,241,230,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(24,11,5,.72)}
+.btn-ghost:hover{border-color:var(--cream);transform:translateY(-2px)}
+.facts{position:absolute;z-index:5;left:0;right:0;bottom:32px;justify-content:center;pointer-events:none;display:flex;gap:clamp(16px,3vw,40px);white-space:nowrap;font-size:13px;color:var(--cream-2);opacity:0;animation:up 1s 1.5s var(--ease) forwards}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(200,101,58,.2)}
+
+/* ---------- ЗВУК + СКРОЛЛ ---------- */
+.sound{position:absolute;z-index:6;left:clamp(16px,4vw,56px);bottom:32px;display:flex;align-items:center;gap:12px;
+  background:transparent;border:1px solid rgba(251,241,230,.12);color:rgba(251,241,230,.6);
+  padding:10px 16px 10px 12px;border-radius:999px;font:500 12px Manrope,sans-serif;letter-spacing:.06em;cursor:pointer;
+  opacity:0;animation:up 1s 1.8s var(--ease) forwards;transition:border-color .3s}
+.sound:hover{border-color:var(--cream)}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:2px;height:3px;background:var(--gold);border-radius:1px;transition:height .3s}
+.sound.on .bars i{animation:eq 1s ease-in-out infinite}
+.sound.on .bars i:nth-child(2){animation-delay:-.3s}.sound.on .bars i:nth-child(3){animation-delay:-.6s}.sound.on .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.scroll{position:absolute;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);width:24px;height:38px;border:1px solid rgba(251,241,230,.5);border-radius:12px;
+  opacity:0;animation:up 1s 2.8s var(--ease) forwards}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;border-radius:2px;background:var(--cream);transform:translateX(-50%);animation:wheel 2s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+.credit{position:absolute;z-index:6;right:clamp(16px,4vw,56px);bottom:34px;font-size:10px;opacity:.4;letter-spacing:.04em}
+
+/* ---------- ОБО МНЕ ---------- */
+.about{--ah:max(100vh,680px);position:relative;height:var(--ah);overflow:hidden;background:#fbf2e8;color:var(--ink)}
+.about-visual{position:absolute;inset:0}
+.about-stage{position:absolute;left:0;top:50%;width:max(100vw,calc(var(--ah)*1.7768));aspect-ratio:1672/941;transform:translateY(-50%)}
+.about-bg{position:absolute;inset:0;background:url(assets/about-bg.webp) center/100% 100% no-repeat}
+/* блик по стеклу рамки с фото */
+.glare{position:absolute;left:6.6%;top:3.2%;width:15%;height:28.4%;overflow:hidden;pointer-events:none}
+.glare::after{content:"";position:absolute;top:-20%;left:-80%;width:45%;height:140%;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:glare 8s 2s ease-in-out infinite}
+@keyframes glare{0%,75%{left:-80%}100%{left:140%}}
+/* мягкое солнечное пятно, медленно ползёт по стене */
+.sunpatch{position:absolute;left:30%;top:5%;width:40%;aspect-ratio:1.4;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(closest-side,rgba(255,220,170,.9),transparent);filter:blur(10px);animation:patch 18s ease-in-out infinite alternate}
+@keyframes patch{from{translate:-6% 0;opacity:.55}to{translate:10% 6%;opacity:1}}
+.about-anna{position:absolute;left:11.8%;top:5.3%;width:36%}
+.about-anna img{width:100%;display:block;transform-origin:35% 70%;filter:drop-shadow(0 1vw 1.2vw rgba(90,45,20,.18))}
+.about.on .about-anna img{animation:sway 7s 1.6s ease-in-out infinite}
+canvas.petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.about-copy{position:absolute;z-index:2;right:clamp(24px,6vw,110px);top:50%;transform:translateY(-50%);width:min(560px,42vw)}
+.a-eyebrow{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.a-name{margin-top:14px;font:500 clamp(40px,4.4vw,68px)/1 "Cormorant Garamond",serif;letter-spacing:-.01em}
+.a-rule{display:block;width:72px;height:1px;margin:22px 0;background:var(--accent);transform-origin:left}
+.a-quote{font:500 clamp(30px,3.3vw,50px)/1.05 "Cormorant Garamond",serif;letter-spacing:-.01em}
+.a-facts{list-style:none;margin:34px 0 30px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(200,101,58,.25)}
+.a-facts li{display:flex;gap:14px;align-items:flex-start;padding:18px 12px 18px 0;border-bottom:1px solid rgba(200,101,58,.25)}
+.ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(200,101,58,.1);color:var(--accent)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.a-facts small{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.a-facts b{font-weight:500;font-size:15px;line-height:1.35}
+.a-facts .todo{color:#a08672}
+.a-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:18px;padding:20px 34px;border-radius:var(--r);
+  background:#b9572f;color:#fff6ee;font:600 15px/1 Manrope,sans-serif;text-decoration:none;box-shadow:0 14px 40px -10px rgba(185,87,47,.55);
+  transition:transform .4s var(--ease),box-shadow .4s}
+.a-btn:hover{transform:translateY(-2px);box-shadow:0 18px 50px -10px rgba(185,87,47,.7)}
+.a-btn svg{transition:transform .4s var(--ease)}.a-btn:hover svg{transform:translateX(5px)}
+.a-btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-20deg);animation:shine 6s 2s ease-in-out infinite}
+.a-note{margin-top:14px;font-size:12px;color:#8a705c}
+
+/* появление при прокрутке */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.a-rule.rv{transform:scaleX(0)}
+.about-anna.rv{transform:translateY(18px)}
+.on .rv{opacity:1;transform:none}
+
+/* ---------- ОБЩЕЕ ДЛЯ ТЁМНЫХ ЭКРАНОВ ---------- */
+.dark{position:relative;overflow:hidden;color:var(--cream);background:
+  radial-gradient(60% 50% at 70% 40%,rgba(120,60,30,.14),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),#0e0a08}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(16px,4vw,56px)}
+.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.deco path{fill:none;stroke:rgba(232,178,122,.45);stroke-width:1.2;stroke-dasharray:2400;stroke-dashoffset:2400;transition:stroke-dashoffset 4s var(--ease)}
+.on .deco path{stroke-dashoffset:0}
+.eb{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.light .eb{color:var(--accent)}
+.h2{margin-top:14px;font:500 clamp(40px,5.4vw,84px)/1 "Cormorant Garamond",serif;letter-spacing:-.015em}
+.sub{margin-top:14px;font-size:clamp(15px,1.3vw,18px);color:var(--cream-2);opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:var(--r);background:var(--cream);color:var(--ink);
+  font:600 15px/1 Manrope,sans-serif;text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s;position:relative;overflow:hidden}
+.pill:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(232,178,122,.5)}
+.pill svg{transition:transform .4s var(--ease)}.pill:hover svg{transform:translateX(5px)}
+.pill::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 6s 2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(.6deg)}}
+
+/* ---------- 3. СИТУАЦИИ ---------- */
+.sit-grid{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(232,178,122,.22)}
+.sit{position:relative;display:grid;grid-template-columns:1fr 46%;gap:16px;align-items:center;padding:clamp(24px,3vw,40px) clamp(0px,2vw,32px) clamp(24px,3vw,40px) 0;
+  border-bottom:1px solid rgba(232,178,122,.22)}
+.sit:nth-child(odd){border-right:1px solid rgba(232,178,122,.22)}
+.sit:nth-child(even){padding-left:clamp(20px,3vw,44px)}
+.num{display:flex;align-items:center;gap:14px;font:italic 500 24px "Cormorant Garamond",serif;color:var(--gold)}
+.num::after{content:"";width:44px;height:1px;background:currentColor;transform:scaleX(.5);transform-origin:left;transition:transform .6s var(--ease)}
+.sit:hover .num::after{transform:scaleX(1.4)}
+.sit h3{margin:14px 0 12px;font:500 clamp(26px,2.6vw,40px)/1.05 "Cormorant Garamond",serif}
+.sit p{font-size:14px;line-height:1.55;color:var(--cream-2);opacity:.85;max-width:300px}
+.sit figure{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.sit figure img{width:100%;height:auto;animation:float 9s ease-in-out infinite;transition:scale .8s var(--ease),filter .8s;filter:saturate(.95)}
+.sit:nth-child(2) figure img{animation-delay:-2s}.sit:nth-child(3) figure img{animation-delay:-4s}.sit:nth-child(4) figure img{animation-delay:-6s}
+.sit:hover figure img{scale:1.05;filter:saturate(1.1) drop-shadow(0 0 30px rgba(232,178,122,.18))}
+.sit-foot{margin-top:clamp(28px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sit-foot p{font:500 clamp(22px,2vw,30px)/1.2 "Cormorant Garamond",serif}
+
+/* ---------- 4. СЛУЧАИ ---------- */
+.light{position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.light .deco path{stroke:rgba(200,101,58,.5)}
+.cases .wrap{position:relative;padding-right:calc(clamp(16px,4vw,56px) + min(33%,430px))}
+.cases .h2{font-size:clamp(40px,6vw,92px)}
+.case-body{margin-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:minmax(250px,34%) 1fr;gap:clamp(20px,3vw,44px)}
+.tabs{display:flex;flex-direction:column;border-right:1px solid rgba(200,101,58,.25);padding-right:clamp(12px,2vw,28px)}
+.tab{all:unset;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 18px;border-bottom:1px solid rgba(200,101,58,.18);border-radius:12px;
+  font:500 clamp(18px,1.6vw,24px) "Cormorant Garamond",serif;white-space:nowrap;transition:background .4s,color .4s}
+.tab span{font:500 22px "Cormorant Garamond",serif;color:var(--accent);opacity:.8;min-width:28px}
+.tab:hover{background:rgba(200,101,58,.06)}
+.tab[aria-selected="true"]{background:var(--tint);border-color:transparent}
+.tab[aria-selected="true"] span::before{content:"● ";font-size:12px;vertical-align:middle}
+.case{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.case.out{opacity:0;transform:translateY(10px)}
+.case q{display:block;font:500 clamp(26px,2.7vw,42px)/1.08 "Cormorant Garamond",serif;quotes:"«" "»"}
+.case h4{margin:24px 0 6px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.case p{font-size:15px;line-height:1.55;color:#3d2c22;max-width:460px}
+.result{margin-top:24px;padding:20px 24px;border-radius:14px;background:var(--tint);max-width:480px}
+.result b{display:block;font:500 clamp(22px,2vw,30px)/1.15 "Cormorant Garamond",serif}
+.result small{display:block;margin-top:6px;font-size:14px;color:#5d4535}
+.meet{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:#fff6ee;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.04em}
+.case-side{position:absolute;right:clamp(0px,2vw,40px);top:clamp(24px,4vw,56px);bottom:0;width:min(33%,430px);display:flex;align-items:flex-end;justify-content:center}
+.case-side .blob{position:absolute;left:-12%;top:14%;width:124%;animation:blob 16s ease-in-out infinite alternate;opacity:.85}
+@keyframes blob{to{transform:rotate(8deg) scale(1.05)}}
+.case-side .anna-st{position:relative;height:100%;width:auto;max-width:none;transform-origin:50% 100%;animation:stand 6s ease-in-out infinite}
+@keyframes stand{0%,100%{transform:rotate(0)}50%{transform:rotate(.7deg)}}
+.case-nav{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px}
+.case-nav button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(200,101,58,.4);color:var(--accent);transition:background .3s,color .3s}
+.case-nav button:last-of-type{border-color:#1a120d;color:#1a120d}
+.case-nav button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.case-nav small{margin-right:auto;font-size:13px;color:#a08672}
+
+/* ---------- 5. ДИАГНОСТИКА ---------- */
+.price .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.price .h2{font-size:clamp(40px,5vw,80px)}
+.price .sub{max-width:480px}
+.bul{list-style:none;margin-top:30px;max-width:500px}
+.bul li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(232,178,122,.25);font-size:16px}
+.bul li:last-child{border-bottom:0}
+.bul li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(200,101,58,.18)}
+.pr-side{position:relative;display:flex;flex-direction:column;align-items:center}
+.pr-art{position:relative;width:100%;max-width:560px}
+.pr-art img{position:relative;width:100%;display:block;animation:float 10s ease-in-out infinite}
+.pr-art .halo{position:absolute;left:50%;top:44%;width:72%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,178,122,.22),transparent 65%);animation:breathe 7s ease-in-out infinite}
+.pr-art svg.ring{position:absolute;left:50%;top:44%;width:86%;aspect-ratio:1;translate:-50% -50%;animation:spin 60s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.pr-box{width:100%;max-width:460px;margin-top:-4%}
+.pr-box .eb{display:block}
+.amount{margin:8px 0 18px;font:500 clamp(54px,6vw,92px)/1 "Cormorant Garamond",serif;letter-spacing:-.01em}
+.pr-box .pill{width:100%;justify-content:space-between;padding:22px 32px;font-size:16px}
+.pr-note{margin-top:12px;font-size:12px;color:var(--cream-2);opacity:.6}
+
+
+/* ---------- ВЕРСИИ: ДЛЯ ЖЕНЩИН / ДЛЯ МУЖЧИН ---------- */
+/* мужская: суше и строже — бронза, графит, прямые углы, без курсива */
+html[data-g="m"]{--accent:#b07a3c;--gold:#d9bb8e;--cream:#f5f0e8;--cream-2:#e3dacb;--paper:#f2eee7;--tint:#e7ddcd;--card:#faf7f1;--r:12px}
+html[data-g="m"] .dark{background-color:#0b0c0e}
+html[data-g="m"] footer{background:#08090a}
+html[data-g="m"] h1 em{font-style:normal;color:#f1d3a4}
+html[data-g="m"] .a-btn{background:#8f6230;box-shadow:0 14px 40px -12px rgba(143,98,48,.6)}
+html[data-g="m"] .h2{letter-spacing:-.02em}
+html[data-g="m"] .m-card,html[data-g="m"] .form,html[data-g="m"] .result,html[data-g="m"] .notfor{border-radius:12px}
+/* женская: мягче — тёплый терракот, курсивные акценты */
+html[data-g="w"] .h2 em,html[data-g="w"] .a-quote em{font-style:italic;color:var(--accent)}
+.h2 em{font-style:normal}
+.gx .copy>*,.gx .sec .wrap,.gx .about-copy{opacity:0!important;transition:opacity .22s}
+.sec .wrap,.about-copy{transition:opacity .35s}
+
+html[data-g="w"] .gm,html[data-g="m"] .gw{display:none}
+.gsw{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(251,241,230,.28);background:rgba(20,10,5,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gsw button{all:unset;cursor:pointer;white-space:nowrap;padding:8px 14px;border-radius:999px;font:600 12px/1 Manrope,sans-serif;letter-spacing:.04em;color:rgba(251,241,230,.75);transition:background .35s var(--ease),color .35s}
+.gsw button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.gsw button:focus-visible,.tab:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* закреплённая панель записи: сверху на десктопе, снизу на телефоне */
+.stick{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:10px clamp(16px,4vw,56px);background:rgba(14,10,8,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(232,178,122,.18);transform:translateY(-105%);transition:transform .5s var(--ease)}
+.sc .stick{transform:none}
+.sc.atbook .stick{transform:translateY(-105%)}
+.stick .logo b{font-size:22px}
+.stick nav a{font-size:13px}
+.stick .pill{padding:13px 22px;font-size:14px}
+.stick .pill::before{display:none}
+
+.light .sub{color:#5d4535;opacity:1}
+.todo{color:#a08672}
+.dark .todo{color:rgba(232,178,122,.7)}
+
+/* ---------- МЕТОД ---------- */
+.m-grid{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
+.m-card{padding:clamp(24px,3vw,40px);border-radius:24px;background:var(--card);border:1px solid rgba(200,101,58,.18);transition:transform .5s var(--ease),box-shadow .5s,opacity 1s var(--ease)}
+.m-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(120,60,30,.45)}
+.m-tag{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--tint);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.m-card h3{margin:18px 0 12px;font:500 clamp(26px,2.4vw,36px)/1.08 "Cormorant Garamond",serif}
+.m-card p{font-size:15px;line-height:1.6;color:#3d2c22}
+.m-card small{display:block;margin-top:16px;padding-top:14px;border-top:1px solid rgba(200,101,58,.2);font-size:13px;line-height:1.5;color:#6d5546}
+.m-line{margin-top:clamp(22px,3vw,36px);max-width:760px;font:500 clamp(20px,1.9vw,28px)/1.25 "Cormorant Garamond",serif}
+
+/* ---------- ШАГИ ---------- */
+.steps-grid{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(232,178,122,.25)}
+.step{position:relative;padding:28px clamp(14px,1.8vw,28px) 6px 0}
+.step+.step{padding-left:clamp(14px,1.8vw,28px);border-left:1px solid rgba(232,178,122,.22)}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(200,101,58,.2)}
+.step+.step::before{left:clamp(14px,1.8vw,28px)}
+.step h3{margin:12px 0 10px;font:500 clamp(22px,2vw,30px)/1.1 "Cormorant Garamond",serif}
+.step p{font-size:14px;line-height:1.6;color:var(--cream-2);opacity:.88}
+.steps-foot{margin-top:clamp(26px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.steps-foot p{max-width:640px;font-size:14px;line-height:1.6;color:var(--cream-2);opacity:.8}
+
+.case-cap{margin-top:14px;font-size:13px;color:#8a705c;max-width:520px;line-height:1.5}
+
+/* ---------- КОМУ НЕ ПОДОЙДУ ---------- */
+.notfor{grid-column:1/-1;margin-top:clamp(8px,2vw,24px);padding:clamp(20px,2.4vw,32px);border-radius:20px;border:1px solid rgba(232,178,122,.25);background:rgba(255,255,255,.025);display:grid;grid-template-columns:minmax(200px,.5fr) 1fr;gap:clamp(16px,3vw,40px);align-items:center}
+.notfor b{font:500 clamp(22px,2vw,30px)/1.15 "Cormorant Garamond",serif}
+.notfor p{font-size:14px;line-height:1.65;color:var(--cream-2);opacity:.88}
+
+/* ---------- ВОПРОСЫ ---------- */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px);align-items:start}
+.faq .h2{font-size:clamp(38px,4.6vw,72px)}
+.faq-side{position:sticky;top:96px}
+.faq-side .pill{margin-top:28px;background:var(--ink);color:var(--cream)}
+.faq-side .pill::before{display:none}
+details{border-bottom:1px solid rgba(200,101,58,.25)}
+details:first-child{border-top:1px solid rgba(200,101,58,.25)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font:500 clamp(20px,1.9vw,27px)/1.2 "Cormorant Garamond",serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(200,101,58,.45);
+  background:linear-gradient(var(--accent),var(--accent)) center/12px 1.5px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1.5px 12px no-repeat;transition:transform .45s var(--ease),background-color .3s}
+details[open] summary::after{transform:rotate(135deg);background-color:var(--tint)}
+details p{padding:0 54px 24px 0;font-size:15px;line-height:1.65;color:#3d2c22;animation:up .5s var(--ease) both}
+
+/* ---------- ЗАПИСЬ ---------- */
+.book .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:center}
+.book .h2{font-size:clamp(40px,5vw,80px)}
+.msg{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.msg a{display:inline-flex;align-items:center;gap:12px;padding:17px 26px;border-radius:var(--r);border:1px solid rgba(232,178,122,.45);color:var(--cream);text-decoration:none;font:600 15px/1 Manrope,sans-serif;transition:background .35s,transform .4s var(--ease),border-color .35s}
+.msg a:first-child{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.msg a:hover{transform:translateY(-2px);border-color:var(--cream)}
+.msg svg{width:20px;height:20px;fill:currentColor}
+.book-note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--cream-2);opacity:.7;max-width:460px}
+.sos{margin-top:28px;padding-top:20px;border-top:1px solid rgba(232,178,122,.2);font-size:13px;line-height:1.6;color:var(--cream-2);opacity:.75;max-width:520px}
+.sos b{color:var(--cream)}
+.form{padding:clamp(22px,3vw,40px);border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(232,178,122,.25)}
+.form h3{font:500 clamp(26px,2.4vw,34px)/1.1 "Cormorant Garamond",serif}
+.form>p{margin-top:8px;font-size:13px;color:var(--cream-2);opacity:.7}
+.form label{display:block;margin-top:18px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.form input[type=text]{display:block;width:100%;margin-top:8px;padding:16px 18px;border-radius:12px;border:1px solid rgba(232,178,122,.3);background:rgba(0,0,0,.25);color:var(--cream);font:500 16px Manrope,sans-serif;outline:none;transition:border-color .3s,box-shadow .3s}
+.form input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,178,122,.15)}
+.form .agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--cream-2);opacity:.8;line-height:1.5}
+.form .agree input{margin-top:3px;accent-color:var(--accent)}
+.form .agree a{color:var(--cream)}
+.form button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;margin-top:20px;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-radius:var(--r);background:var(--accent);color:#fff8f0;font:600 15px/1 Manrope,sans-serif;transition:transform .4s var(--ease),filter .3s}
+.form button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.form-msg{margin-top:14px;font-size:13px;line-height:1.5;color:var(--gold);min-height:1em}
+
+footer nav{flex-direction:column;gap:8px}
+
+/* ---------- ПОДВАЛ ---------- */
+footer{background:#0b0806;color:var(--cream-2);border-top:1px solid rgba(232,178,122,.15)}
+footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between;font-size:14px}
+footer b{display:block;font:600 24px "Cormorant Garamond",serif;color:var(--cream)}
+footer a{color:var(--cream);text-decoration:none}
+footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:420px;line-height:1.5}
+
+.next{min-height:40vh;display:grid;place-items:center;color:#8a7360;font-size:14px}
+
+@media (max-width:860px){
+  nav{display:none}
+  .phone{font-size:13px}
+  .facts{display:none}
+  .credit{display:none}
+  .scroll{display:none}
+}
+@media (max-width:600px){
+  /* телефон: текст сверху на тёмном фоне, ниже — вертикальная комната (assets/room-vertical.webp), верх растворяется в фоне */
+  .hero{height:auto;min-height:100svh}
+  .copy{left:50%;width:calc(100vw - 32px)}
+  h1{font-size:clamp(34px,10.4vw,44px);line-height:1.02;text-shadow:none}
+  .lead{font-size:15px;font-weight:500;text-shadow:none;color:var(--cream-2)}
+  .lead b{color:#fff}
+  .eyebrow{font-size:10.5px;padding:8px 14px;letter-spacing:.18em;white-space:nowrap}
+  .eyebrow i{width:14px}
+  .actions{margin-top:20px;flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .btn{padding:16px 22px;font-size:14px}
+  .btn-main{width:100%;justify-content:space-between}
+  .btn-ghost{padding:10px 18px;font-size:13px}
+  /* как в макете: комната — вставка в рамке внутри чёрного фона с линиями */
+  .stage{border-radius:0;box-shadow:none;clip-path:inset(0 var(--clip,0px) round 4px)}
+  .mframe{display:block;position:absolute;z-index:2;left:12px;right:12px;top:var(--ct);height:var(--chh);border-radius:4px;pointer-events:none;
+    box-shadow:0 0 0 1px rgba(232,178,122,.35),0 36px 80px -24px #000,inset 0 0 40px rgba(10,5,2,.35)}
+  .window::after{display:none}
+  .scrim{background:none}
+  .anna{left:20.5%;top:57.5%;width:20.5%}
+  .man{left:45%;top:63.6%;width:35%}
+  .sound{bottom:16px}
+  .lines path{stroke-width:2.2}
+  canvas.dust,.grain{display:none}
+  .cam{animation:none}
+}
+@media (max-width:860px){
+  .about{height:auto}
+  .about-visual{position:relative;height:100vw;max-height:560px;overflow:hidden}
+  .about-stage{top:0;transform:none;width:calc(min(100vw,560px)*1.7768)}
+  .about-copy{position:relative;right:auto;top:auto;transform:none;width:auto;padding:36px 20px 56px}
+}
+@media (max-width:900px){
+  .sit-grid{grid-template-columns:1fr}
+  .sit:nth-child(odd){border-right:0}
+  .sit:nth-child(even){padding-left:0}
+  .cases .wrap{padding-right:clamp(16px,4vw,56px);display:flex;flex-direction:column}
+  .case-side{position:relative;order:-1;inset:auto;width:240px;height:340px;margin:0 auto 12px}
+  .case-body{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;border-right:0;padding-right:0;gap:8px;scrollbar-width:none}
+  .tab{flex:none;padding:12px 16px;border:1px solid rgba(200,101,58,.25);font-size:17px}
+  .price .wrap{grid-template-columns:1fr}
+  .pr-side{margin-top:8px}
+}
+@media (max-width:520px){
+  .sit{grid-template-columns:1fr 40%}
+  .sit h3{font-size:24px}
+  .sit-foot{flex-direction:column;align-items:stretch}
+  .sit-foot .pill{justify-content:space-between}
+}
+@media (max-width:480px){
+  .a-facts{grid-template-columns:1fr}
+  .a-btn{width:100%;justify-content:space-between}
+}
+
+@media (max-width:1100px){ .stick nav{display:none} header nav{display:none} }
+@media (max-width:900px){
+  .m-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step:nth-child(3)::before{left:0}
+  .step:nth-child(n+3){border-top:1px solid rgba(232,178,122,.22);margin-top:22px}
+  .step:nth-child(n+3)::before{top:-5px}
+  .faq .wrap,.book .wrap{grid-template-columns:1fr}
+  .faq-side{position:static}
+  .notfor{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .stick{top:auto;bottom:0;border-bottom:0;border-top:1px solid rgba(232,178,122,.2);transform:translateY(105%);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .sc.atbook .stick{transform:translateY(105%)}
+  .stick .logo{display:none}
+  .stick .pill{flex:1;justify-content:space-between;padding:16px 22px}
+  footer{padding-bottom:84px}
+}
+@media (max-width:600px){
+  .logo b{font-size:21px}
+  .logo span{display:none}
+  header{padding:18px 14px}
+  .gsw button{padding:8px 10px;font-size:11px}
+  .h2{font-size:clamp(34px,10vw,44px)}
+  .steps-grid{grid-template-columns:1fr}
+  .step,.step+.step{padding:24px 0 4px;border-left:0;border-top:1px solid rgba(232,178,122,.22);margin-top:18px}
+  .step:first-child{border-top:0;margin-top:0}
+  .step::before,.step+.step::before{left:0}
+  details p{padding-right:0}
+  summary{font-size:20px;padding:18px 0}
+  .msg a{flex:1 1 100%;justify-content:center}
+  .sound{bottom:18px;left:14px;padding:8px 12px 8px 10px;font-size:11px}
+  .case p,.m-card p,details p{font-size:15px}
+  .wrap{padding-top:56px;padding-bottom:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .w,.fade,.facts,.sound,header{opacity:1!important;transform:none!important;filter:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  *,*::before,*::after{animation-delay:0s!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <svg class="lines" viewBox="0 0 1440 810" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#e8b27a" stop-opacity=".35"/><stop offset=".5" stop-color="#f3d2a8" stop-opacity=".9"/><stop offset="1" stop-color="#c8653a" stop-opacity=".45"/></linearGradient></defs>
+    <path d="M-20 150 C 60 120, 90 40, 40 -20"/>
+    <path d="M1460 90 C 1380 140, 1320 260, 1400 420 S 1420 600, 1460 640"/>
+    <path d="M-20 560 C 60 520, 120 600, 90 700 S 40 800, 120 840"/>
+    <path d="M1100 840 C 1200 760, 1330 800, 1380 720 S 1440 640, 1470 660"/>
+  </svg>
+  <div class="stage" id="stage">
+    <div class="cam">
+      <div class="layer room" data-depth="5"></div>
+      <div class="layer" data-depth="5">
+        <div class="window"><div class="haze"></div><div id="birds"></div></div>
+        <div class="glow sun"></div>
+        <div class="spr curt l asm"></div><div class="spr curt r asm"></div>
+        <div class="spr rug asm"></div>
+        <div class="beam"></div>
+      </div>
+      <div class="layer" data-depth="9">
+        <div class="chand" id="chand"><img src="assets/chandelier.webp" alt=""></div>
+        <div class="glow lamp"></div>
+      </div>
+      <div class="layer" data-depth="14">
+        <div class="piece anna" id="anna"><img src="assets/anna-chair.webp" alt="Психолог Анна Сироткина в кресле"></div>
+        <div class="piece man" id="man"><img class="gm" src="assets/man-chaise.webp" alt="Мужчина спокойно лежит на кушетке"><img class="gw" src="assets/woman-chaise.webp" alt="Женщина спокойно лежит на кушетке"></div>
+      </div>
+      <div class="exhale"></div>
+      <canvas class="dust" id="dust"></canvas>
+    </div>
+    <div class="scrim"></div>
+  </div>
+  <div class="mframe"></div>
+  <div class="grain"></div>
+
+  <header>
+    <a class="logo" href="#top"><b>Анна Сироткина</b><span>психолог · краткосрочная терапия</span></a>
+    <nav>
+      <a href="#situations">Ситуации</a><a href="#method">Метод</a><a href="#steps">Как проходит</a><a href="#about">Обо мне</a><a href="#price">Стоимость</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="gsw" role="group" aria-label="Версия сайта"><button type="button" data-g="w" aria-pressed="true">Для женщин</button><button type="button" data-g="m" aria-pressed="false">Для мужчин</button></div>
+  </header>
+
+  <div class="copy" data-depth="-8">
+    <div class="eyebrow fade" style="animation-delay:.3s"><i></i><span data-t="eyebrow">Краткосрочно · до 20 встреч</span><i></i></div>
+    <h1 id="h1">Мысли не отпускают ни днём, <em>ни ночью</em></h1>
+    <p class="lead fade" style="animation-delay:.9s" data-t="lead">Измена, расставание, ссоры по кругу. Помогаю успокоиться и решить, что делать дальше, — <b>с планом и сроком</b>, а&nbsp;не&nbsp;годами.</p>
+    <div class="actions fade" style="animation-delay:1.1s">
+      <a class="btn btn-main" href="#book">Записаться на первую встречу
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="btn btn-ghost" href="#steps">Как проходит работа</a>
+    </div>
+  </div>
+
+  <button class="sound" id="sound" type="button" aria-pressed="false">
+    <span class="bars"><i></i><i></i><i></i><i></i></span><span id="soundLabel">Включить звуки леса</span>
+  </button>
+  <div class="facts" data-t="facts"><span>Конфиденциально</span><span>Можно прийти одной</span><span>План — с первой встречи</span></div>
+    <audio id="audio" src="assets/forest.mp3" loop preload="none"></audio>
+</section>
+
+<!-- СИТУАЦИИ -->
+<section class="dark sec" id="situations">
+  <svg class="deco" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 260 C 120 200, 160 60, 60 -20"/><path d="M1460 40 C 1360 120, 1380 260, 1460 300"/><path d="M-20 820 C 80 760, 140 840, 120 920"/>
+  </svg>
+  <div class="wrap">
+    <div class="eb rv">С чем приходят</div>
+    <h2 class="h2 rv" style="--d:.1s">Узнаёте свою ситуацию?</h2>
+    <p class="sub rv" style="--d:.2s" data-t="sitsub">Если хотя бы одно из этого про вас — с этим можно работать.</p>
+    <div class="sit-grid" id="sits"></div>
+    <div class="sit-foot rv" style="--d:.6s">
+      <p data-t="sitfoot">Приходить можно одной. Решать, что делать с отношениями, будете вы.</p>
+      <a class="pill" href="#book">Обсудить мою ситуацию <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- МЕТОД -->
+<section class="light method sec" id="method">
+  <svg class="deco" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M1460 120 C 1340 90, 1280 20, 1320 -20"/><path d="M-20 760 C 90 720, 170 820, 140 920"/>
+  </svg>
+  <div class="wrap">
+    <div class="eb rv">Метод простым языком</div>
+    <h2 class="h2 rv" style="--d:.1s" data-t="mh">Почему коротко, а&nbsp;не&nbsp;<em>годами</em></h2>
+    <p class="sub rv" style="--d:.2s" data-t="msub"></p>
+    <div class="m-grid">
+      <article class="m-card rv" style="--d:.25s"><span class="m-tag">EMDR (ДПДГ)</span><h3 data-t="e_h"></h3><p data-t="e_p"></p><small data-t="e_s"></small></article>
+      <article class="m-card rv" style="--d:.35s"><span class="m-tag">Гипноз</span><h3 data-t="g_h"></h3><p data-t="g_p"></p><small data-t="g_s"></small></article>
+    </div>
+    <p class="m-line rv" style="--d:.45s" data-t="mline"></p>
+  </div>
+</section>
+
+<!-- КАК ПРОХОДИТ РАБОТА -->
+<section class="dark sec" id="steps">
+  <svg class="deco" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 180 C 80 140, 120 40, 60 -20"/><path d="M1180 920 C 1260 840, 1380 860, 1460 760"/>
+  </svg>
+  <div class="wrap">
+    <div class="eb rv">Как проходит работа</div>
+    <h2 class="h2 rv" style="--d:.1s" data-t="sth">От первой встречи до&nbsp;<em>завершения</em></h2>
+    <div class="steps-grid" id="stepsGrid"></div>
+    <div class="steps-foot rv" style="--d:.6s">
+      <p data-t="stfoot"></p>
+      <a class="pill" href="#book">Записаться на первую встречу <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ПРИМЕРЫ — СОБИРАТЕЛЬНЫЕ ЧЕРНОВИКИ: заменить реальными историями Анны (с согласия клиентов, детали изменены) -->
+<section class="light cases sec" id="cases">
+  <svg class="deco" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 120 C 100 90, 160 20, 120 -20"/><path d="M-20 760 C 90 720, 170 820, 140 920"/><path d="M1460 820 C 1380 780, 1340 860, 1360 920"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="eb rv">Как это выглядит на практике</div>
+      <h2 class="h2 rv" style="--d:.1s" data-t="ch">От «по кругу» — к&nbsp;<em>ясности</em></h2>
+      <div class="case-body">
+        <div class="tabs rv" style="--d:.2s" role="tablist" id="tabs"></div>
+        <div class="rv" style="--d:.3s">
+          <div class="case" id="case" aria-live="polite"></div>
+          <div class="case-nav">
+            <small id="caseCount">01 / 03</small>
+            <button type="button" id="prev" aria-label="Предыдущий пример"><svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M17 6H2m0 0 5-5M2 6l5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button type="button" id="next" aria-label="Следующий пример"><svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+          <p class="case-cap">Собирательные примеры: так обычно выглядит работа с таким запросом. Это не описание конкретных клиентов и не обещание результата — он у каждого свой.</p>
+        </div>
+      </div>
+    </div>
+    <div class="case-side rv" style="--d:.2s">
+      <img class="blob" src="assets/blob.webp" alt="" aria-hidden="true">
+      <img class="anna-st" src="assets/anna-standing.webp" alt="Анна Сироткина" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-stage">
+      <div class="about-bg"></div>
+      <div class="glare"></div>
+      <div class="about-anna rv" style="--d:.2s"><img src="assets/anna-notebook.webp" alt="Анна Сироткина с блокнотом в кресле"></div>
+      <div class="sunpatch"></div>
+      <canvas class="petals" id="petals"></canvas>
+    </div>
+  </div>
+
+  <div class="about-copy">
+    <div class="a-eyebrow rv" style="--d:.1s">Психолог · краткосрочная терапия</div>
+    <h2 class="a-name rv" style="--d:.2s">Анна Сироткина</h2>
+    <span class="a-rule rv" style="--d:.35s"></span>
+    <p class="a-quote rv" style="--d:.45s" data-t="aquote">Можно сказать то, что не&nbsp;скажешь даже близким</p>
+
+    <ul class="a-facts">
+      <li class="rv" style="--d:.6s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><small>Метод</small><b>EMDR (ДПДГ) и&nbsp;гипноз</b></div></li>
+      <li class="rv" style="--d:.7s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><small>Срок</small><b>Краткосрочно — до&nbsp;20&nbsp;встреч</b></div></li>
+      <li class="rv" style="--d:.8s"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <div><small>Опыт практики</small><b class="todo">[указать стаж]</b></div></li>
+      <li class="rv" style="--d:.9s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg></span>
+        <div><small>Образование</small><b class="todo">[добавить образование]</b></div></li>
+    </ul>
+
+    <a class="a-btn rv" style="--d:1s" href="#book">Записаться на первую встречу
+      <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M1 6h17m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <p class="a-note rv" style="--d:1.1s">Если я сейчас не отвечаю — значит, кого-то внимательно слушаю.</p>
+  </div>
+</section>
+
+<!-- ПЕРВАЯ ВСТРЕЧА И ЦЕНА -->
+<section class="dark price sec" id="price">
+  <svg class="deco" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 180 C 80 140, 120 40, 60 -20"/><path d="M1460 60 C 1360 110, 1330 220, 1460 280"/><path d="M-20 700 C 70 680, 120 780, 60 920"/><path d="M1180 920 C 1260 840, 1380 860, 1460 760"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="eb rv">Первая встреча — диагностика</div>
+      <h2 class="h2 rv" style="--d:.1s" data-t="ph">Понять, что происходит, и&nbsp;получить <em>план</em></h2>
+      <p class="sub rv" style="--d:.2s" data-t="psub"></p>
+      <ul class="bul" id="bul"></ul>
+    </div>
+    <div class="pr-side">
+      <div class="pr-art rv" style="--d:.2s">
+        <div class="halo"></div>
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(232,178,122,.35)" stroke-width=".5" stroke-dasharray="1 5"/></svg>
+        <img src="assets/couple-lines.webp" alt="" loading="lazy">
+      </div>
+      <div class="pr-box rv" style="--d:.4s">
+        <span class="eb">Стоимость первой встречи</span>
+        <div class="amount"><span id="amount" data-to="5990">5 990</span> ₽</div>
+        <a class="pill" href="#book">Записаться на первую встречу <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M1 6h17m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <p class="pr-note">Это разбор ситуации, а не медицинский диагноз. Продолжать или нет — решаете вы. <span class="todo">[длительность, формат и цена следующих встреч — от Анны]</span></p>
+      </div>
+    </div>
+    <div class="notfor rv" style="--d:.5s"><b>Ко мне не нужно идти, если…</b><p data-t="notfor"></p></div>
+  </div>
+</section>
+
+<!-- СОМНЕНИЯ И ВОПРОСЫ -->
+<section class="light faq sec" id="faq">
+  <div class="wrap">
+    <div class="faq-side">
+      <div class="eb rv">Вопросы</div>
+      <h2 class="h2 rv" style="--d:.1s">Сомневаетесь? Это <em>нормально</em></h2>
+      <p class="sub rv" style="--d:.2s" data-t="fsub"></p>
+      <a class="pill rv" style="--d:.3s" href="#book">Задать вопрос перед записью <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+    <div class="rv" style="--d:.25s" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ЗАПИСЬ. Ссылки на мессенджеры и адрес формы — заглушки: заполнить контактами Анны -->
+<section class="dark book sec" id="book">
+  <svg class="deco" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 260 C 120 200, 160 60, 60 -20"/><path d="M1460 640 C 1360 700, 1380 820, 1460 900"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="eb rv">Запись</div>
+      <h2 class="h2 rv" style="--d:.1s" data-t="bh">Напишите — и&nbsp;мы выберем <em>время</em></h2>
+      <p class="sub rv" style="--d:.2s" data-t="bsub"></p>
+      <div class="msg rv" style="--d:.3s">
+        <a href="#" data-todo="telegram"><svg viewBox="0 0 24 24"><path d="M21 3 2.5 10.6l5.7 2.1L10.5 20l3.2-4.1 4.6 3.4L21 3Zm-11 10.4 7-6.2-5.4 7.3-.4 3-1.2-4.1Z"/></svg>Написать в Telegram</a>
+        <a href="#" data-todo="whatsapp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 2a7 7 0 1 1-3.6 13l-.4-.2-2.1.6.6-2-.3-.5A7 7 0 0 1 12 5Z"/></svg>WhatsApp</a>
+      </div>
+      <p class="book-note rv" style="--d:.35s" data-t="bnote"></p>
+      <p class="sos rv" style="--d:.4s"><b>Если вам сейчас очень плохо</b> и есть мысли причинить вред себе или другим — не ждите записи, звоните <b>112</b>. Сайт не предназначен для экстренной помощи.</p>
+    </div>
+    <form class="form rv" style="--d:.3s" id="form" novalidate>
+      <h3>Или оставьте контакт</h3>
+      <p>Описывать ситуацию не нужно — только как с вами связаться.</p>
+      <label>Как к вам обращаться<input type="text" name="name" autocomplete="given-name" placeholder="Имя"></label>
+      <label>Телефон или ник в мессенджере<input type="text" name="contact" inputmode="text" autocomplete="tel" placeholder="+7… или @ник" required></label>
+      <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на обработку персональных данных — <a href="#" data-todo="policy">политика</a></span></label>
+      <button type="submit">Жду ответа от Анны <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div><b>Анна Сироткина</b>Психолог · краткосрочная терапия · EMDR (ДПДГ) и гипноз</div>
+    <div><a href="tel:+7" data-todo="phone">+7 (___) ___-__-__</a><br><a href="#" data-todo="telegram">Telegram</a> · <a href="#" data-todo="whatsapp">WhatsApp</a></div>
+    <div><small>Психологическое консультирование не является медицинской услугой, не включает постановку диагнозов и назначение лекарств и не заменяет помощь врача. Описания методов и примеры — не гарантия результата: он зависит от ситуации. При угрозе жизни и здоровью звоните 112.</small>
+    <small>Звук: nille, Matutinho / Wikimedia Commons, CC BY-SA 4.0. © 2026</small></div>
+  </div>
+</footer>
+
+<div class="stick" id="stick">
+  <a class="logo" href="#top"><b>Анна Сироткина</b></a>
+  <nav><a href="#situations">Ситуации</a><a href="#method">Метод</a><a href="#steps">Как проходит</a><a href="#about">Обо мне</a><a href="#price">Стоимость</a><a href="#faq">Вопросы</a></nav>
+  <a class="pill" href="#book">Записаться на первую встречу <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15m0 0L11 1m5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const hero = document.querySelector('.hero');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- десктоп/планшет: комната — вставка внутри чёрного фона (как в макете)
+  // --- телефон: комната на весь экран, фокус на кушетке
+  function fit(){
+    const w = hero.clientWidth, h = hero.clientHeight;
+    let sw, sx, sy, cx, cy;
+    const AR = 1672/941;
+    if (w < 600){
+      // телефон: текст на чёрном фоне, под ним комната-вставка в рамке (как в макете)
+      const ch = document.querySelector('.copy').offsetHeight, top = 78;
+      const cardTop = top + ch + 26, cardH = Math.max(250, Math.min(420, innerHeight - cardTop - 72));
+      hero.style.minHeight = (cardTop + cardH + 72) + 'px';
+      sw = cardH*AR; sx = w/2; sy = cardTop + cardH/2;
+      cx = w/2; cy = top + ch/2;
+      hero.style.setProperty('--clip', Math.max(0, (sw - w)/2 + 12) + 'px');
+      hero.style.setProperty('--ct', cardTop + 'px'); hero.style.setProperty('--chh', cardH + 'px');
+    } else {
+      const g = Math.max(16, Math.min(80, w*.055));
+      const top = w < 860 ? 96 : 112, bottom = 84;
+      const aw = w - g*2, ah = h - top - bottom;
+      sw = Math.min(aw, ah*AR);
+      sx = w/2; sy = top + ah/2;
+      cx = sx; cy = null; var winTop = sy - sw/AR/2 + sw/AR*.262;
+    }
+    const set = (k,v) => hero.style.setProperty(k, v + 'px');
+    set('--sw', sw); set('--sx', sx); set('--sy', sy); set('--cx', cx);
+    // текст ставим так, чтобы плашка и заголовок начинались у верха окна
+    if (cy === null) cy = winTop + document.querySelector('.copy').offsetHeight/2;
+    set('--cy', cy);
+    sizeDust();
+  }
+
+  // --- заголовок по словам (слова внутри <em> остаются выделенными)
+  const h1 = document.getElementById('h1');
+  function splitH1(){
+    let i = 0;
+    const words = (txt, em) => txt.split(/\s+/).filter(Boolean).map(t => {
+      const sp = `<span class="w" style="--i:${i++}">${t}</span>`; return em ? `<em>${sp}</em>` : sp; });
+    h1.innerHTML = [...h1.childNodes].flatMap(n => words(n.textContent, n.nodeName === 'EM')).join(' ');
+  }
+  splitH1();
+
+  // --- сценарий сборки: люстра опускается → загорается свет → въезжает мебель
+  const at = (ms, fn) => setTimeout(fn, reduce ? 0 : ms);
+  at(250,  () => document.getElementById('chand').classList.add('in'));
+  at(400,  () => document.querySelectorAll('.asm').forEach(e => e.classList.add('in')));
+  at(800, () => document.getElementById('anna').classList.add('in'));
+  at(1000, () => document.getElementById('man').classList.add('in'));
+  at(1900, () => hero.classList.add('lit'));
+
+  // --- птицы за окном
+  const birds = document.getElementById('birds');
+  const birdSVG = '<svg viewBox="0 0 20 8"><path d="M0 4 Q5 0 10 4 Q15 0 20 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function flock(){
+    const n = 2 + Math.floor(Math.random()*3);
+    const y = 12 + Math.random()*35, dir = Math.random() < .5 ? 1 : -1, dur = 11000 + Math.random()*6000;
+    for (let k=0;k<n;k++){
+      const b = document.createElement('div');
+      b.className = 'bird'; b.innerHTML = birdSVG;
+      const s = .6 + Math.random()*.6;
+      b.style.top = (y + (Math.random()*8-4)) + '%';
+      b.firstChild.style.animationDuration = (.35 + Math.random()*.2) + 's';
+      birds.appendChild(b);
+      const from = dir>0 ? -5 : 105, to = dir>0 ? 105 : -5;
+      b.animate([
+        {left: from+'%', opacity:0, transform:`scale(${s}) translateY(0)`},
+        {opacity:.8, offset:.1},
+        {transform:`scale(${s}) translateY(-10px)`, offset:.5},
+        {opacity:.8, offset:.9},
+        {left: to+'%', opacity:0, transform:`scale(${s}) translateY(4px)`}
+      ], {duration: dur, delay: k*260 + Math.random()*200, easing:'linear', fill:'both'}).onfinish = () => b.remove();
+    }
+  }
+  if (!reduce){ setTimeout(flock, 2500); setInterval(flock, 9000); }
+
+  // --- пылинки в солнечном свете
+  const cv = document.getElementById('dust'), ctx = cv.getContext('2d');
+  let W=0,H=0, motes=[];
+  function sizeDust(){
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio,2);
+    W = cv.width = r.width*dpr; H = cv.height = r.height*dpr;
+    motes = Array.from({length: Math.round(W/22)}, () => ({
+      x: Math.random()*W, y: H*(.25+Math.random()*.6), r:(.6+Math.random()*1.6)*dpr,
+      vx:(Math.random()-.3)*.12*dpr, vy:(-.05-Math.random()*.12)*dpr, p:Math.random()*6.28
+    }));
+  }
+  function tick(t){
+    ctx.clearRect(0,0,W,H);
+    for (const m of motes){
+      m.x += m.vx + Math.sin(t/3000 + m.p)*.08; m.y += m.vy;
+      if (m.y < H*.15){ m.y = H*.9; m.x = Math.random()*W; }
+      if (m.x > W) m.x = 0; if (m.x < 0) m.x = W;
+      // ярче ближе к солнцу (≈28% / 51%)
+      const d = Math.hypot(m.x/W-.708, (m.y/H-.434)*.6);
+      const a = Math.max(.08, .7 - d*1.3) * (.6+.4*Math.sin(t/900+m.p));
+      ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,6.283);
+      ctx.fillStyle = `rgba(255,214,160,${a})`; ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+  if (!reduce) requestAnimationFrame(tick);
+
+  // --- звук: включается кнопкой или первым кликом по странице, плавно
+  const audio = document.getElementById('audio'), btn = document.getElementById('sound'), label = document.getElementById('soundLabel');
+  const TARGET = .5; let on = false, userMuted = false, fadeT;
+  // очень плавный вход (~8 с), чтобы звук «появлялся» незаметно
+  function fadeTo(v, done){
+    clearInterval(fadeT);
+    const step = .004;
+    fadeT = setInterval(() => {
+      const d = v - audio.volume;
+      if (Math.abs(d) < step){ audio.volume = v; clearInterval(fadeT); done && done(); }
+      else audio.volume = Math.min(1, Math.max(0, audio.volume + Math.sign(d)*(d > 0 ? step : step*3)));
+    }, 230);
+  }
+  function start(){
+    audio.volume = 0;
+    audio.play().then(() => { on = true; btn.classList.add('on'); btn.setAttribute('aria-pressed','true'); label.textContent = 'Звуки леса'; fadeTo(TARGET); }).catch(()=>{});
+  }
+  function stop(){
+    on = false; btn.classList.remove('on'); btn.setAttribute('aria-pressed','false'); label.textContent = 'Включить звуки леса';
+    fadeTo(0, () => audio.pause());
+  }
+  btn.addEventListener('click', e => { e.stopPropagation(); if (on){ userMuted = true; stop(); } else { userMuted = false; start(); } });
+  document.addEventListener('pointerdown', function first(){ if (!on && !userMuted) start(); document.removeEventListener('pointerdown', first); });
+  start(); // если браузер разрешит автозапуск — заиграет сразу
+  // --- экраны 3–5: появление при прокрутке
+  document.querySelectorAll('.sec').forEach(s => new IntersectionObserver((es, ob) => es.forEach(e => {
+    if (e.isIntersecting){ s.classList.add('on'); ob.disconnect(); if (s.id === 'price') countUp(); }
+  }), {threshold:.08}).observe(s));
+
+  // --- счётчик цены
+  function countUp(){
+    const el = document.getElementById('amount'), to = +el.dataset.to, t0 = performance.now(), D = 1400;
+    if (reduce) return;
+    (function f(t){ const k = Math.min(1,(t-t0)/D), v = Math.round(to*(1-Math.pow(1-k,3))/10)*10;
+      el.textContent = v.toLocaleString('ru-RU'); if (k<1) requestAnimationFrame(f); else el.textContent = to.toLocaleString('ru-RU'); })(t0);
+  }
+
+  // =====================================================================
+  //  ДВЕ ВЕРСИИ: w — для женщин, m — для мужчин. Тексты — из экспертизы/
+  //  Примеры (CASES) — СОБИРАТЕЛЬНЫЕ ЧЕРНОВИКИ, заменить реальными с согласия клиентов.
+  // =====================================================================
+  const T = {
+    eyebrow:{w:'Краткосрочно · до 20 встреч', m:'Задача · план · срок'},
+    h1:{w:'Мысли не отпускают ни днём, <em>ни ночью</em>', m:'Дома то ссора, <em>то молчание</em>'},
+    lead:{
+      w:'Измена, расставание, ссоры по кругу. Помогаю успокоиться и решить, что делать дальше, — <b>с планом и сроком</b>, а&nbsp;не&nbsp;годами.',
+      m:'Измена, развод, ссоры по кругу. Разберёмся, что происходит, и составим план. <b>До&nbsp;20&nbsp;встреч</b>, без поиска виноватых.'},
+    facts:{
+      w:'<span>Конфиденциально</span><span>Можно прийти одной</span><span>План — с первой встречи</span>',
+      m:'<span>Конфиденциально</span><span>План — с первой встречи</span><span>Без обязательств</span>'},
+    sitsub:{w:'Если хотя бы одно из этого про вас — с этим можно работать.', m:'Не обязательно понимать, что с вами. Достаточно узнать ситуацию.'},
+    sitfoot:{w:'Приходить можно одной. Решать, что делать с отношениями, будете вы.', m:'Своей ситуации нет в списке? Напишите в двух словах — отвечу, работаю ли я с этим.'},
+    mh:{w:'Почему коротко, а&nbsp;не&nbsp;<em>годами</em>', m:'Чем именно мы будем заниматься'},
+    msub:{
+      w:'Я не веду долгих разговоров «обо всём». Мы находим то, что болит сильнее всего, и работаем именно с этим — бережно и в вашем темпе.',
+      m:'Без маятников и «кодирования». Перед каждым приёмом объясняю, что буду делать и зачем. От любого метода можно отказаться.'},
+    e_h:{w:'Когда воспоминание не отпускает', m:'Когда «включает», будто всё происходит сейчас'},
+    e_p:{
+      w:'EMDR помогает «переварить» тяжёлые моменты, чтобы они перестали вызывать такую острую реакцию. Вы ненадолго удерживаете в памяти болезненный момент и следите глазами за движением моей руки. Пересказывать всё в подробностях не нужно: достаточно, что вы сами знаете, о чём думаете.',
+      m:'EMDR — способ переработать воспоминание, которое до сих пор выбивает из колеи: момент, когда узнали об измене, сцена ссоры, день, когда она ушла. Вы коротко удерживаете его в голове и следите глазами за моей рукой — сериями по 20–30 секунд. Вы в сознании, подробно рассказывать не обязаны и можете остановить процесс в любой момент.'},
+    e_s:{
+      w:'Всемирная организация здравоохранения рекомендует EMDR при последствиях травматического стресса. В теме отношений я применяю его там, где есть конкретное тяжёлое воспоминание.',
+      m:'ВОЗ рекомендует EMDR при посттравматическом стрессе (рекомендации 2013 года). В теме отношений применяю его только там, где есть конкретное тяжёлое воспоминание; саму ссору он не «лечит».'},
+    g_h:{w:'Спокойное, сосредоточенное состояние', m:'Не эстрада и не потеря контроля'},
+    g_p:{
+      w:'Гипноз в моей работе — это состояние, в которое я помогаю войти голосом: примерно как когда вы зачитались или засмотрелись в окно в поезде. Вы остаётесь в сознании, слышите меня и можете в любой момент открыть глаза и остановиться. В этом состоянии проще снизить напряжение и найти собственные опоры.',
+      m:'Гипноз — состояние сосредоточенного внимания, как за рулём на знакомой трассе или когда с головой ушли в задачу. Вы сидите в кресле и слушаете; слышите меня, можете говорить, двигаться и в любой момент прервать сеанс. До начала договариваемся, над чем именно работаем.'},
+    g_s:{
+      w:'Рассказывать лишнее или делать что-то против своей воли вы не будете. Не хотите гипноз — работаем без него.',
+      m:'Использую как вспомогательный инструмент: снизить напряжение и закрепить новые реакции. Не хотите — работаем без него.'},
+    mline:{
+      w:'Какой метод подойдёт и нужен ли он вообще, обсуждаем на первой встрече. Ничего не делаю без вашего согласия.',
+      m:'Какой метод уместен и нужен ли он вообще — решаем после диагностики. Вы можете отказаться от любого.'},
+    sth:{w:'От первой встречи до&nbsp;<em>завершения</em>', m:'План, срок и точки контроля'},
+    stfoot:{
+      w:'Кому-то хватает 5–8 встреч, кому-то нужны все 20. Заканчиваем, когда цель достигнута или когда вы решите остановиться — «дохаживать» не обязательно.',
+      m:'Кому-то хватает 5–8 встреч, кому-то нужны все 20. Гарантировать результат я не могу, но обещаю честно говорить, движемся мы или нет.'},
+    ch:{w:'От «по кругу» — к&nbsp;<em>ясности</em>', m:'Запрос, работа, что изменилось'},
+    aquote:{w:'Можно сказать то, что не&nbsp;скажешь даже близким', m:'Я не судья и не адвокат вашей жены. Мой клиент — вы'},
+    ph:{w:'Понять, что происходит, и&nbsp;получить <em>план</em>', m:'Разбор ситуации и план на руках'},
+    psub:{
+      w:'Вы рассказываете столько, сколько готовы. В конце я говорю, как вижу ситуацию, что предлагаю делать и сколько примерно встреч понадобится.',
+      m:'Разбираем факты, ваши реакции и то, чего вы хотите на выходе. В конце — план: над чем работаем, каким способом, сколько примерно встреч.'},
+    notfor:{
+      w:'…вам нужен врач или рецепт; вы ждёте, что я изменю партнёра или скажу, уходить вам или остаться; дома небезопасно — партнёр бьёт или угрожает (тогда сначала 112 и кризисный центр, это не «сложные отношения» и не ваша вина). В этих случаях подскажу, к кому обратиться.',
+      m:'…вам нужен врач или рецепт; вы хотите, чтобы я повлияла на жену или помогла её вернуть; вам нужен свидетель или заключение для суда. В этих случаях подскажу, к кому обратиться.'},
+    fsub:{w:'Отвечаю честно — в том числе там, где обещать ничего не могу.', m:'Коротко и по делу. Там, где обещать нечего, — так и говорю.'},
+    bh:{w:'Напишите — и&nbsp;мы выберем <em>время</em>', m:'Запись на первую встречу'},
+    bsub:{
+      w:'Писать можно коротко: «хочу записаться». Описывать ситуацию заранее не нужно.',
+      m:'Достаточно написать «хочу записаться». Без звонков и рассылок.'},
+    bnote:{
+      w:'Отвечаю лично. Если я сейчас не отвечаю — значит, кого-то внимательно слушаю.',
+      m:'Отвечаю лично. О вашем обращении не узнает никто — ни на работе, ни дома.'}
+  };
+  const SITS = {
+    w:[
+      {h:'Опять поругались из-за ерунды', p:'Хотела спокойно поговорить, а вышло как всегда: я кричу или плачу, он молчит. Потом стыдно и пусто.', img:'sit-1-conflict'},
+      {h:'Живём как соседи', p:'Дети, быт, ипотека — всё работает. А меня будто никто не видит. Не помню, когда мы просто разговаривали.', img:'sit-2-distance'},
+      {h:'Узнала об измене', p:'Картинки крутятся в голове, проверяю его телефон, не сплю. Не понимаю, прощать или уходить и можно ли снова верить.', img:'sit-3-betrayal'},
+      {h:'Расстались, а я всё там', p:'Перечитываю переписку, смотрю его страницу. Умом понимаю, что всё кончилось, а отпустить не получается.', img:'sit-4-breakup'}],
+    m:[
+      {h:'Любой разговор кончается ссорой', p:'Хочу спокойно обсудить — через пять минут уже ору или молчу. Потом стыдно, а через неделю всё по новой.', img:'sit-1-conflict'},
+      {h:'Узнал об измене — не отпускает', p:'Картинки крутятся в голове, не сплю, проверяю телефон. Не понимаю: уходить или оставаться.', img:'sit-3-betrayal'},
+      {h:'Развод. Держусь, но не вывожу', p:'На работе всё нормально, вечером накрывает. Перечитываю переписку, думаю о детях, пью больше обычного.', img:'sit-4-breakup'},
+      {h:'Живём как соседи', p:'Быт, дети, ипотека — всё работает. А говорить не о чем, близости нет. Жена говорит: «ты ничего не чувствуешь».', img:'sit-2-distance'}]
+  };
+  const STEPS = {
+    w:[
+      {h:'Первая встреча — диагностика', p:'Вы рассказываете, что происходит, — столько, сколько готовы. В конце говорю, как вижу ситуацию и что предлагаю. Если запрос не ко мне — скажу прямо.'},
+      {h:'Цель и срок', p:'Формулируем, что должно измениться для вас: например, «спать без прокручивания» или «говорить с мужем без срыва». Определяем число встреч — до 20.'},
+      {h:'Работа', p:'Разговор, EMDR, гипноз — что подходит под задачу и на что вы согласны. Периодически сверяемся с целью: что сдвинулось, что нет.'},
+      {h:'Завершение', p:'Подводим итог: что изменилось, на что вы теперь опираетесь и что делать, если снова станет трудно.'}],
+    m:[
+      {h:'Диагностика — 1 встреча', p:'Разбираем, что происходит: факты, ваши реакции, чего вы хотите на выходе. В конце — план. Если вопрос не ко мне, скажу сразу.'},
+      {h:'Опора — встречи 2–4', p:'Сначала то, что мешает жить прямо сейчас: сон, срывы, навязчивые мысли. Даю конкретные приёмы на время между встречами.'},
+      {h:'Основная работа — 5–15', p:'Работаем с причинами: воспоминаниями, которые «включают», привычными реакциями в конфликте. Каждые 4–5 встреч — сверка.'},
+      {h:'Завершение — 2–3 встречи', p:'Проверяем результат по вашим же критериям с первой встречи. Разбираем, что делать, если старое вернётся. Заканчиваем.'}]
+  };
+  const BUL = {
+    w:['Рассказываете столько, сколько готовы', 'Получаете взгляд специалиста и план', 'Узнаёте примерное число встреч — до 20'],
+    m:['Разбор ситуации: факты и реакции', 'План: над чем и каким способом работаем', 'Срок: примерное число встреч — до 20']
+  };
+  const CASES = {
+    w:[
+      {t:'После измены', q:'Не могу перестать представлять их вместе', start:'36 лет, двое детей. Три месяца назад узнала об измене мужа. Проверяет телефон по десять раз в день, срывается при детях.',
+       work:'EMDR — с навязчивыми образами и моментом, когда всё узнала. Способы останавливать себя перед проверкой телефона. Отдельно — чего она сама хочет от этого брака, без давления «надо простить ради детей».',
+       res:'Картинки перестали возникать сами собой', sm:'Сон восстановился. Спокойно сказала мужу, какие условия ей нужны. Решение о браке приняла сама.', n:'≈ 12 встреч'},
+      {t:'Ссоры по кругу', q:'Я кричу, он молчит сутками. Потом я же и мирюсь', start:'41 год, 15 лет в браке. Ссоры из-за любой мелочи, усталость.',
+       work:'Что происходит с ней за секунды до срыва. Откуда знакомое чувство «меня не слышат» — с ранними ситуациями работали в EMDR. Навык говорить о важном коротко и до точки кипения.',
+       res:'Срывов стало заметно меньше', sm:'Муж на встречи не приходил. Часть разногласий осталась — она иначе на них реагирует.', n:'≈ 9 встреч'},
+      {t:'После расставания', q:'Захожу на его страницу каждый день', start:'29 лет. Полгода назад рассталась после четырёх лет отношений, инициатором был он. Сравнивает себя с его новой девушкой.',
+       work:'EMDR — с самыми болезненными моментами расставания. Убеждение «со мной что-то не так, раз он ушёл». Привычка проверять соцсети — что она даёт и чем её заменить.',
+       res:'Перестала следить за его страницей', sm:'Мысли о нём стали реже и спокойнее. О новых отношениях говорит без паники, но не торопится.', n:'≈ 8 встреч'}],
+    m:[
+      {t:'После измены', q:'Не могу решить, разводиться или нет', start:'38 лет, руководитель. Три месяца назад узнал об измене жены. Не спит, проверяет её телефон, на совещаниях в голове одни картинки.',
+       work:'Сначала — сон и навязчивое прокручивание. Затем EMDR с моментом, когда узнал. После — само решение: что для него важно и на каких условиях он готов остаться.',
+       res:'Картинки возникают редко и не выбивают', sm:'Проверять телефон перестал. Решение принял сам.', n:'≈ 12 встреч'},
+      {t:'Ссоры и гнев', q:'Завожусь с полуслова, ору, потом жалею', start:'44 года, свой бизнес. Жена поставила условие. Дети стали сторониться.',
+       work:'Что именно запускает вспышку и что происходит в теле за секунды до неё. Способ остановиться и выйти из разговора без хлопанья дверью. EMDR — с двумя эпизодами из прошлого.',
+       res:'Ссоры остались, но без крика', sm:'Замечает, что заводится, раньше, чем сорвётся. Жена отметила разницу.', n:'≈ 14 встреч'},
+      {t:'После развода', q:'Работаю на автомате, вечером накрывает', start:'35 лет, IT. Развод полгода назад по инициативе жены. Перечитывает переписку, стал выпивать. После встреч с дочкой два дня не в себе.',
+       work:'Режим и сон, договорённость по алкоголю. EMDR — с разговором, в котором жена сказала об уходе. Затем — как общаться с бывшей женой по поводу дочери без срывов.',
+       res:'Встречи с дочерью перестали выбивать', sm:'Переписку удалил, вернулся в спорт. О новых отношениях пока не думает — и это его решение.', n:'≈ 9 встреч'}]
+  };
+  const FAQ = {
+    w:[
+      ['Муж не пойдёт — какой смысл идти одной?', 'Я работаю с вами, а не с парой: с вашими реакциями, границами и решениями. Когда меняется один человек, часто меняется и разговор в паре. Изменится ли муж — обещать не могу. Что станет яснее вам — над этим и работаем.'],
+      ['Стыдно рассказывать', 'Вы рассказываете столько, сколько готовы. В EMDR не нужно пересказывать всё в подробностях. Сказанное остаётся между нами; исключение — угроза чьей-то жизни. И удивить меня трудно: с похожим приходят многие.'],
+      ['А вдруг скажете разводиться?', 'Не скажу. Решать, оставаться или уходить, — не моя работа и не моё право. Моя — помочь вам успокоиться настолько, чтобы решение было вашим, а не продиктованным страхом, обидой или усталостью.'],
+      ['Дорого, лучше потрачу на детей', 'Понимаю. Поэтому работа ограничена по сроку, а на первой встрече вы получаете план и примерное число встреч — и решаете, по силам ли это сейчас. Ваше состояние — тоже часть жизни семьи. Уговаривать не буду.'],
+      ['Гипноз — страшно', 'Это не сцена и не «отключка». Вы в сознании, всё слышите и можете остановиться в любой момент. Не хотите гипноз — работаем без него, это ваше решение.'],
+      ['Уже ходила к психологу — не помогло', 'Так бывает: не подошёл метод или специалист. Расскажите на первой встрече, что именно не сработало, — учту. У меня работа с планом и сроком: если сдвигов нет, обсуждаем это открыто, а не продолжаем по инерции.'],
+      ['Сколько встреч мне понадобится?', 'Зависит от запроса. Примерное число называю в конце первой встречи; верхняя граница — 20. Бывает, что хватает меньшего.'],
+      ['Что, если после первой встречи пойму, что мне не подходит?', 'Тогда мы просто не продолжаем. Первая встреча ни к чему не обязывает: вы уходите с пониманием ситуации и планом, которым можете воспользоваться как угодно.'],
+      ['Я принимаю лекарства или наблюдаюсь у врача', 'Скажите об этом на первой встрече — это важно для выбора метода. Психологическая работа не заменяет лечение и не отменяет назначений врача.']],
+    m:[
+      ['Психолог — это для слабых', 'Сюда приходят не те, кто сломался, а те, кто решил разобраться, пока не стало хуже. К юристу или врачу вы идёте, когда вопрос не решается сам. Здесь то же: задача, план, срок.'],
+      ['Женщина-психолог встанет на сторону жены', 'Я не судья и не адвокат вашей жены. Мой клиент — вы, и работаю я с вашими задачами. Если покажется, что я вас осуждаю или защищаю её, — скажите прямо, разберём это сразу.'],
+      ['Будете годами тянуть деньги', 'Работаю краткосрочно: до 20 встреч. На первой называю примерное число и план. Каждые 4–5 встреч сверяемся: что изменилось, есть ли смысл продолжать. Остановиться можно в любой момент, без объяснений.'],
+      ['Я не умею говорить о чувствах', 'И не нужно. Начнём с фактов: что произошло, что вы делаете, чего хотите. В EMDR подробно рассказывать вообще не требуется. Слова для остального обычно появляются по ходу.'],
+      ['Узнают на работе или узнает жена', 'От меня — не узнают. Я не сообщаю никому даже сам факт обращения. Исключение одно: прямая угроза жизни, вашей или чужой. Об этом говорю на первой встрече.'],
+      ['5 990 ₽ за разговор — дорого', 'За эту встречу вы получаете разбор ситуации и план: с чем работаем, каким способом, сколько примерно встреч. Дальше решаете сами. Обязательства продолжать нет.'],
+      ['Проблема не во мне — это она должна меняться', 'Изменить другого человека я не помогу. Работаем с тем, что зависит от вас: реакции, решения, то, как вы говорите и что выбираете. Иногда этого хватает, чтобы ситуация сдвинулась. Иногда — чтобы принять решение.'],
+      ['Вы скажете, разводиться или нет?', 'Нет. Это ваше решение, и я не знаю, какое правильное. Моя задача — чтобы вы принимали его в ясной голове, а не на эмоциях или из страха.'],
+      ['Нужно ли приходить с женой?', 'Нет. Работаю с вами один на один: с вашими реакциями и решениями.']]
+  };
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  let G = 'w', ci = 0;
+  const caseEl = $('case'), tabsEl = $('tabs'), cnt = $('caseCount');
+  function renderCase(i, animate){
+    const list = CASES[G], c = list[i];
+    const html = `<q>${c.q}</q><h4>Запрос</h4><p>${c.start}</p><h4>Над чем работали</h4><p>${c.work}</p>
+      <div class="result"><h4 style="margin-top:0">Что изменилось</h4><b>${c.res}</b><small>${c.sm}</small><span class="meet">${c.n}</span></div>`;
+    [...tabsEl.children].forEach((t,k) => t.setAttribute('aria-selected', k===i));
+    cnt.textContent = `${pad(i+1)} / ${pad(list.length)}`;
+    if (!animate){ caseEl.innerHTML = html; return; }
+    caseEl.classList.add('out');
+    setTimeout(() => { caseEl.innerHTML = html; caseEl.classList.remove('out'); }, 260);
+  }
+  tabsEl.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t){ ci = +t.dataset.i; renderCase(ci, true); } });
+  $('prev').onclick = () => { ci = (ci+CASES[G].length-1)%CASES[G].length; renderCase(ci, true); };
+  $('next').onclick = () => { ci = (ci+1)%CASES[G].length; renderCase(ci, true); };
+
+  function render(g, first){
+    G = g; document.documentElement.dataset.g = g;
+    document.querySelectorAll('.gsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
+    document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (v) el.innerHTML = v[g]; });
+    if (!first) h1.style.setProperty('--hd', '0s');
+    h1.innerHTML = T.h1[g]; splitH1();
+    $('sits').innerHTML = SITS[g].map((x,i) => `<article class="sit rv" style="--d:${.25+i*.1}s"><div><div class="num">${pad(i+1)}</div><h3>${x.h}</h3><p>${x.p}</p></div>
+      <figure><img src="assets/${x.img}.webp" alt="" loading="lazy"></figure></article>`).join('');
+    $('stepsGrid').innerHTML = STEPS[g].map((x,i) => `<article class="step rv" style="--d:${.2+i*.12}s"><div class="num">${pad(i+1)}</div><h3>${x.h}</h3><p>${x.p}</p></article>`).join('');
+    $('bul').innerHTML = BUL[g].map((x,i) => `<li class="rv" style="--d:${.3+i*.1}s">${x}</li>`).join('');
+    $('faqList').innerHTML = FAQ[g].map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+    tabsEl.innerHTML = CASES[g].map((c,i) => `<button class="tab" role="tab" data-i="${i}"><span>${pad(i+1)}</span>${c.t}</button>`).join('');
+    ci = 0; renderCase(0, false);
+    fit();
+  }
+  // версия: ?v=m / ?v=w в ссылке из рекламы → иначе последний выбор → иначе женская
+  const qv = new URLSearchParams(location.search).get('v');
+  let saved = null; try { saved = localStorage.getItem('g'); } catch(e){}
+  render(qv === 'm' || qv === 'w' ? qv : (saved === 'm' ? 'm' : 'w'), true);
+  document.querySelectorAll('.gsw button').forEach(b => b.addEventListener('click', () => {
+    const g = b.dataset.g; if (g === G) return;
+    try { localStorage.setItem('g', g); } catch(e){}
+    const root = document.documentElement;
+    if (reduce){ render(g); return; }
+    root.classList.add('gx');
+    setTimeout(() => { render(g); root.classList.remove('gx'); }, 230);
+  }));
+
+  // одновременно открыт один вопрос
+  $('faqList').addEventListener('toggle', e => {
+    if (e.target.open) $('faqList').querySelectorAll('details[open]').forEach(d => { if (d !== e.target) d.open = false; });
+  }, true);
+
+  // закреплённая панель записи: появляется после первого экрана, прячется у блока записи
+  new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('sc', !e.isIntersecting)), {threshold:.25}).observe(hero);
+  new IntersectionObserver(es => es.forEach(e => hero.classList.toggle('off', !e.isIntersecting))).observe(hero);
+  new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('atbook', e.isIntersecting)), {threshold:.2}).observe($('book'));
+
+  // форма: адрес отправки подключается, когда появятся контакты Анны
+  const FORM_ENDPOINT = '';
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, msg = $('formMsg');
+    if (!f.contact.value.trim()){ msg.textContent = 'Оставьте телефон или ник — иначе я не смогу ответить.'; f.contact.focus(); return; }
+    if (!f.agree.checked){ msg.textContent = 'Нужно согласие на обработку данных.'; return; }
+    if (!FORM_ENDPOINT){ msg.textContent = 'Форма ещё не подключена — пожалуйста, напишите в мессенджер.'; return; }
+    fetch(FORM_ENDPOINT, {method:'POST', body:new FormData(f)})
+      .then(r => { if (!r.ok) throw 0; f.reset(); msg.textContent = 'Спасибо. Отвечу вам лично.'; })
+      .catch(() => { msg.textContent = 'Не получилось отправить. Напишите, пожалуйста, в мессенджер.'; });
+  });
+
+  // --- «Обо мне»: появление при прокрутке + лепестки
+  const about = document.getElementById('about');
+  new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting){ about.classList.add('on'); ob.disconnect(); } }), {threshold:.25}).observe(about);
+  const pc = document.getElementById('petals'), px = pc.getContext('2d');
+  let PW=0, PH=0, petals=[];
+  function sizePetals(){
+    const r = pc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio,2);
+    PW = pc.width = r.width*dpr; PH = pc.height = r.height*dpr;
+    // лепестки срываются с букета слева (~4% / 40%)
+    petals = Array.from({length:7}, () => newPetal(true));
+  }
+  function newPetal(init){
+    return {x: PW*(.02+Math.random()*.08), y: init ? PH*(.35+Math.random()*.5) : PH*(.33+Math.random()*.1),
+      s:(4+Math.random()*4)*Math.min(devicePixelRatio,2), vx:.15+Math.random()*.35, vy:.25+Math.random()*.3,
+      r:Math.random()*6.28, vr:(Math.random()-.5)*.03, p:Math.random()*6.28};
+  }
+  function petalTick(t){
+    px.clearRect(0,0,PW,PH);
+    petals.forEach((p,i) => {
+      p.x += p.vx + Math.sin(t/1200 + p.p)*.4; p.y += p.vy; p.r += p.vr;
+      if (p.y > PH*.95 || p.x > PW*.6) petals[i] = newPetal(false);
+      px.save(); px.translate(p.x,p.y); px.rotate(p.r); px.globalAlpha = .75;
+      px.fillStyle = '#fffaf0'; px.strokeStyle = 'rgba(200,170,120,.6)';
+      px.beginPath(); px.ellipse(0,0,p.s,p.s*.5,0,0,6.283); px.fill(); px.stroke(); px.restore();
+    });
+    requestAnimationFrame(petalTick);
+  }
+  sizePetals(); addEventListener('resize', sizePetals);
+  if (!reduce) requestAnimationFrame(petalTick);
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden && on) audio.pause(); else if (on) audio.play(); });
+})();
+</script>
+</body>
+</html>
