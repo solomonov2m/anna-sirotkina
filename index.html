@@ -496,6 +496,21 @@ footer nav{flex-direction:column;gap:8px}
 /* примеры */
 .case .result,.case q{animation:pop 1s cubic-bezier(.16,1,.3,1) both}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Анна выходит и говорит реплики */
+.case-side .anna-st{opacity:0}
+.case-side .blob{opacity:0}
+.case-side.in .blob{animation:blobIn 1.6s cubic-bezier(.16,1,.3,1) both, blob 16s 1.6s ease-in-out infinite alternate}
+@keyframes blobIn{from{opacity:0;transform:scale(.5)}to{opacity:.85;transform:none}}
+.case-side.in .anna-st{animation:annaIn 1.5s .25s both, stand 6s 1.8s ease-in-out infinite}
+@keyframes annaIn{0%{opacity:0;transform:translateY(70px) scale(.94)}55%{opacity:1;transform:translateY(-8px) scale(1.01)}78%{transform:translateY(3px)}100%{opacity:1;transform:none}}
+.say{position:absolute;z-index:3;left:-6%;top:7%;max-width:230px;padding:14px 18px;border-radius:18px 18px 18px 4px;background:var(--ink);color:var(--cream);
+  font:500 14px/1.4 Manrope,sans-serif;box-shadow:0 18px 40px -18px rgba(26,18,13,.6);opacity:0;transform:translateY(10px) scale(.9);transform-origin:0 100%;
+  transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.34,1.5,.64,1)}
+.say.show{opacity:1;transform:none}
+.say::after{content:"";position:absolute;left:14px;bottom:-7px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+html[data-g="m"] .say{border-radius:12px 12px 12px 3px}
+@media (max-width:900px){.say{left:auto;right:-58px;top:2%;max-width:150px;padding:10px 13px;font-size:12.5px;border-radius:16px 16px 4px 16px;transform-origin:100% 100%}.say::after{left:auto;right:14px}}
+@media (prefers-reduced-motion:reduce){.case-side .anna-st,.case-side .blob{opacity:1!important}}
 /* вопросы */
 summary{transition:transform .5s cubic-bezier(.16,1,.3,1),color .4s}
 summary:hover{transform:translateX(8px);color:var(--accent)}
@@ -748,9 +763,10 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
         </div>
       </div>
     </div>
-    <div class="case-side rv" style="--d:.2s">
+    <div class="case-side" id="caseSide">
       <img class="blob" src="assets/blob.webp" alt="" aria-hidden="true">
       <img class="anna-st" src="assets/anna-standing.webp" alt="Анна Сироткина" loading="lazy">
+      <div class="say" id="say" aria-live="polite"><span id="sayText"></span></div>
     </div>
   </div>
 </section>
@@ -1179,12 +1195,31 @@ footer small{display:block;margin-top:6px;opacity:.55;font-size:12px;max-width:4
       ['Нужно ли приходить с женой?', 'Нет. Работаю с вами один на один: с вашими реакциями и решениями.']]
   };
 
+  // реплики Анны на экране с примерами: общие и по одной к каждому примеру
+  const SAY = {
+    w:['Здесь можно говорить как есть', 'Я не ищу виноватых', 'Решение остаётся за вами', 'Сначала — чтобы стало легче дышать', 'Идём в вашем темпе'],
+    m:['Начнём с фактов. Чувства — по ходу', 'Я не на чьей-то стороне', 'План будет уже на первой встрече', 'Остановиться можно в любой момент', 'Без поиска виноватых']
+  };
+  const CASE_SAY = {
+    w:['С этим приходят чаще, чем кажется', 'Смотрим, что происходит за секунду до срыва', 'Отпустить — тоже работа. И она конечна'],
+    m:['Решение — ваше. Моя задача — ясная голова', 'Вспышку можно поймать заранее', 'Сначала сон и режим. Потом остальное']
+  };
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
   let G = 'w', ci = 0;
   const caseEl = $('case'), tabsEl = $('tabs'), cnt = $('caseCount');
+  let sayT, sayI = 0;
+  function say(text){
+    const b = $('say'); b.classList.remove('show'); clearTimeout(sayT);
+    sayT = setTimeout(() => { $('sayText').textContent = text; b.classList.add('show'); }, 380);
+  }
+  // общие реплики сменяются сами, пока экран виден
+  setInterval(() => { const side = $('caseSide'); if (!side.classList.contains('in') || !$('cases').classList.contains('live')) return;
+    say(SAY[G][sayI++ % SAY[G].length]); }, 6500);
+  new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); ob.disconnect(); setTimeout(() => say(CASE_SAY[G][ci]), 1300); } }), {threshold:.35}).observe($('caseSide'));
   function renderCase(i, animate){
     const list = CASES[G], c = list[i];
+    if ($('caseSide').classList.contains('in')) say(CASE_SAY[G][i]);
     const html = `<q>${c.q}</q><h4>Запрос</h4><p>${c.start}</p><h4>Над чем работали</h4><p>${c.work}</p>
       <div class="result"><h4 style="margin-top:0">Что изменилось</h4><b>${c.res}</b><small>${c.sm}</small><span class="meet">${c.n}</span></div>`;
     [...tabsEl.children].forEach((t,k) => t.setAttribute('aria-selected', k===i));
